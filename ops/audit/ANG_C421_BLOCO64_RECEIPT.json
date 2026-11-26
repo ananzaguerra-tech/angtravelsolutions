@@ -1,0 +1,59 @@
+{
+  "cycle": "C421",
+  "block": 64,
+  "theme": "Cânions, Desfiladeiros e Gargantas Fluviais",
+  "checked_at": "2026-11-26T20:02:21-03:00",
+  "artifact": {
+    "local_file": "ANG_C421_BLOCO64_CANIONS_DESFILADEIROS_GARGANTAS_FLUVIAIS.txt",
+    "sha256": "461298764de9ae0679bc82657f80c556260ac1d4f396f91010498a9105ccf038",
+    "lines": 310,
+    "words": 3846,
+    "bytes": 32016
+  },
+  "curation": {
+    "modules": 10,
+    "countries": 9,
+    "editorial_axes": 120,
+    "official_sources": 30,
+    "dedupe_exact_matches": 0,
+    "dedupe_labels_checked": 10,
+    "published": false,
+    "ready_review": false
+  },
+  "drive": {
+    "file_id": "1zkTYGm6SKzjK0DnjAyY8klB5v_1sn46IskBnqH6LM3c",
+    "url": "https://docs.google.com/document/d/1zkTYGm6SKzjK0DnjAyY8klB5v_1sn46IskBnqH6LM3c/edit?usp=drivesdk",
+    "revision_id": "AHj4eMTaoIME8hAUiJ5w6UKwjFw63f5e4XbXyKzEErlqlehbuhwa_xVHisCTE7cN_zBs8J7vaiv7c6EMHijjlcs-xUocpJazvWskzl_P0w",
+    "revision_number": "1",
+    "published": false,
+    "readback": {
+      "characters": 31000,
+      "paragraphs": 298,
+      "modules": 10,
+      "editorial_axes": 120,
+      "official_sources": 30,
+      "published_true_found": false,
+      "ready_review_true_found": false
+    }
+  },
+  "wordpress": {
+    "site": "https://angtravelsolutions.com.br/",
+    "mcp_access": "unavailable",
+    "reason_code": "site_disconnected",
+    "public_status": 503,
+    "public_title": "ANG TRAVEL SOLUTIONS — Em atualização",
+    "robots": "noindex,nofollow,noarchive",
+    "p0_pass": false
+  },
+  "hard_hold": {
+    "module": "Chania · Greece — Samaria Gorge",
+    "status": "HARD_HOLD_SAMARIA_CLOSED_UNTIL_FURTHER_NOTICE_2026_11_26",
+    "reason": "Página oficial da NECCA informa fechamento por ambas as entradas até nova comunicação, pendente inspeção."
+  },
+  "partnership_mail_search": {
+    "after": "2026-11-26",
+    "partners": ["Accor", "Club Med", "Guilherme Valle/TTW Group", "Simone Pampaloni/Il Borro"],
+    "new_messages": 0
+  },
+  "status_live": "BLOCK64_OFFLINE_RECONCILED_SAMARIA_HARD_HOLD_LIVE_GATES_PENDING"
+}
