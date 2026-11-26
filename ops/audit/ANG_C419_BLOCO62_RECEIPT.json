@@ -1,0 +1,56 @@
+{
+  "cycle": "C419",
+  "block": 62,
+  "theme": "Dunas, Desertos Costeiros e Oásis",
+  "checked_at": "2026-11-26T18:03:16-03:00",
+  "status": "BLOCK62_OFFLINE_RECONCILED_PISMO_DYNAMIC_HOLD_LIVE_GATES_PENDING",
+  "published": false,
+  "curation": {
+    "modules": 10,
+    "countries": 8,
+    "editorial_axes": 160,
+    "official_sources": 30,
+    "sha256": "16a6d1eac528fafd5ab97560e379f7eb2f83da2bb0465358c422d799e690b2ea",
+    "dedupe": {
+      "master_v136_exact_matches": 0,
+      "item_register_exact_matches": 0,
+      "wp_export_identity_exact_matches": 0
+    }
+  },
+  "drive": {
+    "file_id": "1rU7FIiDKtY9wTYMy96Zpe0ZYwol8j-4igH8vHcnuJG4",
+    "revision_id": "1",
+    "published": false,
+    "url": "https://docs.google.com/document/d/1rU7FIiDKtY9wTYMy96Zpe0ZYwol8j-4igH8vHcnuJG4/edit"
+  },
+  "gmail_partner_replies_after_2026_11_26": 0,
+  "wordpress": {
+    "blog_id": 256300923,
+    "platform": "jetpack",
+    "account_status": "active_public",
+    "mcp_access": "unavailable_site_disconnected",
+    "anonymous_home_status": 503,
+    "anonymous_title": "ANG TRAVEL SOLUTIONS — Em atualização",
+    "robots": "noindex,nofollow,noarchive",
+    "wordpress_p0_pass": false,
+    "live_cms_dedupe_pass": false
+  },
+  "dynamic_holds": [
+    "HOLD_UNREGULATED_BUGGY_RISK",
+    "HOLD_KING_TIDE_CLOSURE_2026_11_26"
+  ],
+  "gates": {
+    "CONTENT_QA_PASS": false,
+    "LIVE_CMS_DEDUPE_PASS": false,
+    "REAL_MEDIA_VERIFIED": false,
+    "MASTER_LOGO_VERIFIED": false,
+    "NO_DUPLICATE_PASS": false,
+    "COPY_QA_PASS": false,
+    "READY_REVIEW": false,
+    "PUBLISHED": false,
+    "WORDPRESS_P0_PASS": false,
+    "CONSOLE_E2E_PASS": false,
+    "CONCIERGE_E2E_PASS": false
+  },
+  "rollback": "Remove only C419 offline/Drive/GitHub artifacts if defective; no public-content rollback is required because no publication or production mutation occurred."
+}
