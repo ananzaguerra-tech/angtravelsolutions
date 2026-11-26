@@ -1,0 +1,50 @@
+{
+  "cycle": "C418",
+  "checked_at": "2026-11-26T17:08:48-03:00",
+  "status": "BLOCK61_OFFLINE_RECONCILED_PAGE108_VALIDATOR_HARDENED_LIVE_GATES_PENDING",
+  "published": false,
+  "curadoria": {
+    "block": 61,
+    "theme": "Paisagens Costeiras, Falésias e Geopatrimônio Marinho",
+    "modules": 10,
+    "countries": 7,
+    "editorial_axes": 160,
+    "official_sources": 30,
+    "sha256": "8d584fc36aa62d5c9ef8d5e9d7de3d40c3c592d3b171ea1a03aaade2948db7e8",
+    "drive_file_id": "1rp9CEQiELzCZWuSJfkPFFT6fp7azyhN5bQ0oEM4E7rw",
+    "drive_revision_id": "1",
+    "live_cms_dedupe_pass": false
+  },
+  "page108": {
+    "validator_commit": "b8639289380b70b228aa045c53827acf9a39a715",
+    "validator_sha256": "5c6fe71442c613f0f482591aa38c5bc865c41df72c31026d15def44886461bed",
+    "workflow_run_id": 45888827449,
+    "workflow_conclusion": "success",
+    "publication_authorized": false
+  },
+  "wordpress": {
+    "p0_pass": false,
+    "maintenance_partial": true,
+    "public_source_full_address_exposed": true,
+    "area_do_cliente_runtime_confirmed": true,
+    "console_e2e_pass": false
+  },
+  "integrations": {
+    "concierge_e2e_pass": false,
+    "partner_replies_after_2026_11_21": 0,
+    "co_marketing_authorized": false
+  },
+  "social": {
+    "real_media_verified": false,
+    "master_logo_verified": false,
+    "no_duplicate_pass": false,
+    "copy_qa_pass": false,
+    "ready_review": false,
+    "published": false
+  },
+  "rollback": {
+    "validator_commit": "revert b8639289380b70b228aa045c53827acf9a39a715",
+    "drive": "remove only the C418 draft document if defective; no public rollback is required",
+    "wordpress": "none; no live change was made"
+  }
+}
