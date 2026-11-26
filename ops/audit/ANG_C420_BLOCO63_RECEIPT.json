@@ -1,0 +1,51 @@
+{
+  "cycle": "C420",
+  "block": 63,
+  "theme": "Salares, Lagos Salinos e Paisagens Minerais",
+  "checked_at": "2026-11-26T18:57:13-03:00",
+  "status": "BLOCK63_OFFLINE_RECONCILED_DANAKIL_HARD_HOLD_LIVE_GATES_PENDING",
+  "published": false,
+  "curation": {
+    "modules": 10,
+    "countries": 10,
+    "editorial_axes": 120,
+    "official_sources": 30,
+    "sha256": "623feec2179c7392676acc8d0395222449390a7713a8b224b6b25c0dfe75b54f",
+    "dedupe": {
+      "master_v137_exact_matches": 0,
+      "item_register_exact_matches": 0,
+      "wp_export_identity_exact_matches": 0
+    }
+  },
+  "drive": {
+    "file_id": "1Mh0B-BEd7JFF-8kQUxXFtn6WmFr_YsHPcefG1LMsKv8",
+    "revision_id": "1",
+    "published": false,
+    "url": "https://docs.google.com/document/d/1Mh0B-BEd7JFF-8kQUxXFtn6WmFr_YsHPcefG1LMsKv8/edit"
+  },
+  "gmail_partner_replies_after_2026_11_26": 0,
+  "wordpress": {
+    "blog_id": 256300923,
+    "mcp_access": "unavailable_site_disconnected",
+    "anonymous_home_status": 503,
+    "robots": "noindex,nofollow,noarchive",
+    "wordpress_p0_pass": false,
+    "live_cms_dedupe_pass": false
+  },
+  "critical_hold": "HARD_HOLD_FCDO_TIGRAY_AFAR_SECURITY_2026_11_26",
+  "gates": {
+    "CONTENT_QA_PASS": false,
+    "LIVE_CMS_DEDUPE_PASS": false,
+    "REAL_MEDIA_VERIFIED": false,
+    "MASTER_LOGO_VERIFIED": false,
+    "NO_DUPLICATE_PASS": false,
+    "COPY_QA_PASS": false,
+    "READY_REVIEW": false,
+    "PUBLISHED": false,
+    "WORDPRESS_P0_PASS": false,
+    "CONSOLE_E2E_PASS": false,
+    "CONCIERGE_E2E_PASS": false
+  },
+  "rollback": "Remove only C420 offline, Drive and GitHub artifacts if defective; no public rollback is required because no production mutation occurred."
+}
+
