@@ -1,0 +1,38 @@
+{
+  "cycle": "C426",
+  "block": 69,
+  "title": "Faróis históricos, patrimônio da navegação e paisagens de sinalização marítima",
+  "checked_at": "2026-11-27T11:05:00-03:00",
+  "status": "OFFLINE_RECONCILED_HOLD",
+  "counts": {"countries": 10, "modules": 10, "axes": 120, "official_source_urls": 30},
+  "sha256": "ece3fbd5576d1f858eb582f0ffbb41d635a2244f3e6650774c7b80312a77bbf6",
+  "dedupe": {
+    "master_v144": "PASS_0_OF_10",
+    "item_register_881": "PASS_0_OF_10",
+    "wp_export": "PASS_0_OF_10",
+    "drive": "PASS_0_OF_10",
+    "live_cms": "NOT_RUN"
+  },
+  "drive": {
+    "file_id": "1gnKR1WfIbQSe2OLm8T__sii6ZN_NzD8RcobufqBB_LA",
+    "revision_id": "1",
+    "readback": "PASS_10_MODULES_120_AXES_30_URLS",
+    "published": false
+  },
+  "rejected_candidate": {
+    "theme": "Desertos, dunas e paisagens áridas monumentais",
+    "reason": "Semantic collision with Block 62 and exact repeats from Block 41",
+    "persisted_as_block": false
+  },
+  "gates": {
+    "real_media_verified": false,
+    "master_logo_verified": false,
+    "no_duplicate_pass": true,
+    "copy_qa_pass": false,
+    "rights_clearance_pass": false,
+    "wp_published": false,
+    "social_published": false,
+    "google_business_published": false
+  },
+  "rollback": "Delete only the C426 Drive document and C426 audit records; no live publication occurred."
+}
