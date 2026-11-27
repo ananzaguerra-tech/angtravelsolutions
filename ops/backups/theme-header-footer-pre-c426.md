@@ -2,8 +2,8 @@
 
 - site: https://angtravelsolutions.com.br
 - checked_at: 2026-11-27T11:08:00-03:00
-- origem: WPVibe read_file (tema ativo)
-- rollback: restaurar os conteúdos abaixo ou reativar o tema anterior se a publicação do draft falhar.
+- origem: WPVibe read_file (draft existente `ang-travel-solutions-wpvibe-draft`; não confirmado como tema ativo)
+- rollback: restaurar os conteúdos abaixo ou restaurar o draft pelos conteúdos abaixo; nenhuma publicação live autorizada por este backup.
 
 ## header.php
 
