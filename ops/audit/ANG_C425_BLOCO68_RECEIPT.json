@@ -1,0 +1,13 @@
+{
+  "cycle":"C425","checked_at":"2026-11-27T05:05:00-03:00","block":68,
+  "title":"Florestas Primárias, Bosques Ancestrais e Árvores Monumentais",
+  "status":"OFFLINE_RECONCILED_HOLD_WITH_P0_FIX",
+  "sha256":"d6e653ca737bb1b4f5e6d0797c784afe1d1ae7c5e5c106613818b001a4db45cb",
+  "drive":{"file_id":"1Lbl1FOjnNuCetkaLvTfC-Psk7O2JHK67LrylR5fbtZY","revision_id":"AHj4eMRGA31WH5f3TWmN-vAUu8Ju3gzTxZywg0lxoqsRIyzF0sPQTWPVNozwwrAYmMd01UVpLuANRtwSGwAo40cSHKD_3AVjnDYQSQnbYg","readback":{"modules":10,"axes":120,"sources":30}},
+  "dedupe":{"status":"PASS","canonical_labels_checked":10,"collisions":0},
+  "wordpress_p0":{"page_id":108,"permalink":"https://angtravelsolutions.com.br/fale-conosco/","backup_commit":"534d8b676053f723397a179fe055a92432e5f642","patch_replacements":1,"forbidden_address_hits_after_readback":0,"public_http":200,"heading":"Cidade · País","published":true},
+  "hard_holds":["HARD_HOLD_PARTIAL_TRAIL_CLOSURES_POST_TYPHOON_LANDSLIDE_GUIDE_RECOMMENDED_2026_11_27","HARD_HOLD_PARTIAL_FOREST_ENTRY_BAN_UNTIL_2026_12_31_GUIDED_STRICT_ZONE","HARD_HOLD_HOH_FULL_STORM_CLOSURE_VISITOR_CENTER_NOVEMBER_2026","HARD_HOLD_4X4_ALL_ACCESS_GUIDED_CAPACITY_PARTIAL_TRAIL_CLOSURE"],
+  "gmail_partnership_replies":0,
+  "gates":{"REAL_MEDIA_VERIFIED":false,"MASTER_LOGO_VERIFIED":false,"NO_DUPLICATE_PASS":true,"COPY_QA_PASS":false,"SEO_SCHEMA_QA_PASS":false,"RIGHTS_CLEARANCE_PASS":false,"SOCIAL_PUBLISHED":false,"GOOGLE_BUSINESS_PUBLISHED":false,"CONSOLE_PASS":false,"CONCIERGE_PASS":false},
+  "rollback":"Restaurar página 108 pelo backup GitHub 534d8b6; remover somente documento Drive e registros C425."
+}
