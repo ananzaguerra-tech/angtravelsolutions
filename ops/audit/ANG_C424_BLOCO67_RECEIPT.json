@@ -1,0 +1,17 @@
+{
+  "cycle": "C424",
+  "checked_at": "2026-11-27T01:05:00-03:00",
+  "block": 67,
+  "title": "Cavernas, Grutas e Paisagens Subterrâneas",
+  "status": "OFFLINE_RECONCILED_HOLD",
+  "sha256": "b87a13762c925bd1eb99e09c47f3659decabed19bdae8972443366604023cfef",
+  "drive": {"file_id": "1pBDcAqMx7Gmx8V__BHfgvLbKkvfuqEvVSyrod5xMBtM", "revision_id": "AHj4eMSpVYR28nm22clZXfOrUg1nSkIGSO--PwKqMfXtP7h-Cf52K64-YWZ8cYGsD1yIHq-OzdHcZc0K-GSWy4F5NpirOCOTlj4F6ArqvA", "readback": {"modules": 10, "axes": 120, "sources": 30}},
+  "dedupe": {"status": "PASS", "canonical_labels_checked": 10, "collisions_after_normalization": 0},
+  "hard_holds": ["HARD_HOLD_MONSOON_WATER_LEVEL_LIVE_ACCESS_REVALIDATION_2026_11_27", "HARD_HOLD_WINTER_CLOSED_UNTIL_2027_05_01", "HARD_HOLD_DIRECT_ROAD_CLOSED_UNTIL_2026_12_16_ROUTE_AND_CAVE_SELECTION_REVALIDATION"],
+  "wordpress": {"home_http": 503, "maintenance_preserved": true, "mcp_access": "unavailable", "reason_code": "site_disconnected", "legacy_area_redirect_normalized": true, "console_e2e_pass": false},
+  "gmail_partnership_replies": 0,
+  "media_holds": ["HOLD_MEDIA_RIGHTS_12_HOTELS", "HOLD_NO_REPLY_NO_PUBLIC_COMARKETING_AUTH_NO_MEDIA_RIGHTS", "HOLD_MASTER_ISOLATED_NOT_FOUND"],
+  "social_gbp_concierge": {"SOCIAL_POST_DELETION_UNVERIFIED": true, "GBP_OPEN_VERIFICATION_UNREADABLE": true, "CONCIERGE_E2E_UNVERIFIED": true},
+  "gates": {"REAL_MEDIA_VERIFIED": false, "MASTER_LOGO_VERIFIED": false, "NO_DUPLICATE_PASS": true, "COPY_QA_PASS": false, "SEO_SCHEMA_QA_PASS": false, "RIGHTS_CLEARANCE_PASS": false, "WP_PUBLISHED": false, "SOCIAL_PUBLISHED": false, "GOOGLE_BUSINESS_PUBLISHED": false},
+  "rollback": "Remover apenas artefato Drive C424 e registros C424; nenhuma superfície pública foi alterada."
+}
