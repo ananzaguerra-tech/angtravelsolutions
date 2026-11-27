@@ -1,0 +1,38 @@
+{
+  "cycle": "C422",
+  "block": 65,
+  "theme": "Cachoeiras, Cascatas e Quedas-d’Água Monumentais",
+  "checked_at": "2026-11-26T23:00:35-03:00",
+  "artifact": {
+    "file": "ANG_C422_BLOCO65_CACHOEIRAS_CASCATAS_QUEDAS_DAGUA_MONUMENTAIS.txt",
+    "sha256": "d0877b93859faa42923c432736feffaae40079cb5d0cd6f1c5fcc98c2ff1e650",
+    "lines": 487,
+    "words": 5075,
+    "bytes": 42964
+  },
+  "curation": {
+    "modules": 10,
+    "countries": 10,
+    "editorial_axes": 120,
+    "official_sources": 30,
+    "dedupe_labels_checked": 10,
+    "dedupe_matches": 0,
+    "published": false,
+    "ready_review": false
+  },
+  "drive": {
+    "file_id": "1DrII-MAE6UdkdoyrlBUrfXsefGwrUBHVgVqUuliBLB4",
+    "url": "https://docs.google.com/document/d/1DrII-MAE6UdkdoyrlBUrfXsefGwrUBHVgVqUuliBLB4/edit?usp=drivesdk",
+    "revision": "1",
+    "revision_id": "AHj4eMRj7yfq80e4HsDJLYpBMecYW5XMKIjk4L1CbuGFefqFnZqtH4lDvNeYdFiNaZFxe4g1eExxi6J2EtObI62Q5kf5QNW4MDiPb55K8A",
+    "published": false,
+    "readback": {"characters": 41691, "paragraphs": 435, "modules": 10, "editorial_axes": 120, "sources": 30}
+  },
+  "hard_holds": [
+    "HARD_HOLD_GARGANTA_DO_DIABO_CLOSED_HIGH_FLOW_2026_11_26",
+    "HARD_HOLD_SEASONAL_TRAIL_CLOSED_NOVEMBER_2026"
+  ],
+  "wordpress": {"blog_id": 256300923, "mcp_access": "unavailable", "reason_code": "site_disconnected", "public_status": 503, "robots": "noindex,nofollow,noarchive", "p0_pass": false},
+  "gmail_partner_search": {"after": "2026-11-26", "new_messages": 0},
+  "status_live": "BLOCK65_OFFLINE_RECONCILED_IGUAZU_KRIMML_HARD_HOLDS_LIVE_GATES_PENDING"
+}
