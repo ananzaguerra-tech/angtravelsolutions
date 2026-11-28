@@ -1,0 +1,20 @@
+{
+  "cycle_id": "C429",
+  "block_id": 72,
+  "title": "Cemitérios Monumentais, Memória Urbana e Arte Funerária",
+  "checked_at": "2026-11-27T23:05:00-03:00",
+  "status": "PASS_EDITORIAL_DEDUPE_READY_REVIEW",
+  "published": false,
+  "media_status": "HOLD",
+  "counts": {"destinations": 10, "countries_or_territories": 10, "editorial_axes": 120, "official_sources": 30},
+  "source_sha256": "d9363b74189f6a58ededa735910e1a6b369f92a4fe7cf465a491e4dab590c210",
+  "drive": {
+    "file_id": "12BiO7F_x1o8H3buMiIvF7LlR5rtsNtP7uW9CB2-uzXg",
+    "revision_id": "1",
+    "url": "https://docs.google.com/document/d/12BiO7F_x1o8H3buMiIvF7LlR5rtsNtP7uW9CB2-uzXg/edit",
+    "readback": "10 modules and 30 official-source URLs confirmed"
+  },
+  "dedupe": {"master_v147": "PASS", "drive": "PASS", "internal": "PASS"},
+  "publication_gates": {"real_media_verified": false, "master_logo_verified": false, "no_duplicate_pass": true, "copy_qa_pass": true},
+  "rollback": "Trash only the C429 Drive document and revert the two C429 block-evidence commits; do not alter prior blocks or live WordPress content."
+}
