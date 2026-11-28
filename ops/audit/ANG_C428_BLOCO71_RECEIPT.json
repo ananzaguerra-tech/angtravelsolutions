@@ -1,0 +1,36 @@
+{
+  "cycle_id": "C428",
+  "block_id": 71,
+  "title": "Patrimônio Industrial, Mineiro e Cidades do Trabalho",
+  "checked_at": "2026-11-27T22:05:00-03:00",
+  "status": "PASS_EDITORIAL_DEDUPE_READY_REVIEW",
+  "published": false,
+  "media_status": "HOLD",
+  "counts": {
+    "destinations": 10,
+    "countries_or_territories": 10,
+    "editorial_axes": 120,
+    "official_sources": 30
+  },
+  "source_sha256": "43f8d9116e9ee07cda61a25606a5fb3dc85e8a6a0ac9f37583f7cff4ca851880",
+  "drive": {
+    "file_id": "1itXbwJwPzjptZL5BK39aJnrxO_E-TsNgwqDau8tX9JY",
+    "revision_id": "1",
+    "url": "https://docs.google.com/document/d/1itXbwJwPzjptZL5BK39aJnrxO_E-TsNgwqDau8tX9JY/edit",
+    "readback": "10 modules and 30 official-source URLs confirmed"
+  },
+  "dedupe": {
+    "master_v146": "PASS",
+    "item_register": "PASS",
+    "wp_export": "PASS",
+    "drive": "PASS",
+    "discarded_candidate": "Banská Štiavnica — collision found in Drive"
+  },
+  "publication_gates": {
+    "real_media_verified": false,
+    "master_logo_verified": false,
+    "no_duplicate_pass": true,
+    "copy_qa_pass": true
+  },
+  "rollback": "Trash only the C428 Drive document and revert the two C428 evidence commits; do not alter prior blocks or live WordPress content."
+}
