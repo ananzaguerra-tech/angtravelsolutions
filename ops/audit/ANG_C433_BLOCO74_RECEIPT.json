@@ -1,0 +1,20 @@
+{
+  "cycle_id": "C433",
+  "block_id": 74,
+  "title": "Cidades da Cerâmica, Museus de Olaria e Rotas do Barro",
+  "checked_at": "2026-12-01T12:05:00-03:00",
+  "status": "PASS_EDITORIAL_DEDUPE_READY_REVIEW",
+  "published": false,
+  "media_status": "HOLD",
+  "counts": {"destinations": 10, "countries_or_territories": 10, "editorial_axes": 120, "official_sources": 30},
+  "source_sha256": "7af1ddd6e14608324cbf131ab958767701dc6c3988c73f6a827c2f0ccae70c89",
+  "drive": {
+    "file_id": "1H_lSyQYKKNqoNe7kOeyy7C3oL7frImwgmWrQDyDagmQ",
+    "revision_id": "1",
+    "url": "https://docs.google.com/document/d/1H_lSyQYKKNqoNe7kOeyy7C3oL7frImwgmWrQDyDagmQ/edit",
+    "readback": "10 modules and 30 official-source URLs confirmed"
+  },
+  "dedupe": {"master_v151": "PASS", "drive": "PASS", "item_register_881": "PASS", "wp_export": "PASS", "live_cms": "UNVERIFIED_HTTP_503"},
+  "publication_gates": {"real_media_verified": false, "master_logo_verified": false, "no_duplicate_pass": true, "copy_qa_pass": true},
+  "rollback": "Trash only the C433 Drive document and revert the two C433 block-evidence commits; restore master v151."
+}
