@@ -33,7 +33,7 @@
 - Área restrita: `https://angtravelsolutions.com.br/area-restrita/` — WP ID `2109`
 - Redirect legado protegido: `https://angtravelsolutions.com.br/area-restrita-ang/`
 - Repositório de auditoria: `ananzaguerra-tech/angtravelsolutions`
-- Commit: preenchido pela gravação deste relatório.
+- Commit inicial da auditoria: `a2d64415b822ae96bd01d70915c684a9a907ea18`.
 
 ## NÃO FEITO
 
