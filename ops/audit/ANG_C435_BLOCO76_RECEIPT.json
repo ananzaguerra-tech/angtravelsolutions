@@ -1,0 +1,15 @@
+{
+  "cycle": "C435",
+  "checked_at": "2026-12-01T14:04:00-03:00",
+  "artifact": "C435_BLOCK76_PASS_ONLY.md",
+  "theme": "Observatorios historicos, instrumentos celestes e cidades da astronomia",
+  "destinations": 10,
+  "editorial_axes": 120,
+  "official_or_institutional_source_urls": 30,
+  "theme_keys": 10,
+  "sha256": "2998d535d19e0b3de08adbf89828f52e226f569feb681eb007e9d23a7e873be4",
+  "published": false,
+  "media_status": "HOLD",
+  "live_cms_dedupe": "PENDING",
+  "status": "PASS_ONLY_ARTIFACT"
+}
