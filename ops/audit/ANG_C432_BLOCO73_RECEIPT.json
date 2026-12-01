@@ -1,0 +1,27 @@
+{
+  "cycle_id": "C432",
+  "block_id": 73,
+  "title": "Oficinas e Patrimônio do Papel Artesanal",
+  "checked_at": "2026-12-01T11:05:00-03:00",
+  "status": "PASS_EDITORIAL_DEDUPE_READY_REVIEW",
+  "published": false,
+  "media_status": "HOLD",
+  "counts": {"destinations": 10, "countries_or_territories": 10, "editorial_axes": 120, "official_sources": 30},
+  "source_sha256": "f444823430d5247457cf5f0eb32818b37bf53a080c6cf074b810a0266e43988f",
+  "drive": {
+    "file_id": "1m7afkQZCdSTxbIpdwoXlHfO1dWCN5zs65r6hSPzct40",
+    "revision_id": "1",
+    "url": "https://docs.google.com/document/d/1m7afkQZCdSTxbIpdwoXlHfO1dWCN5zs65r6hSPzct40/edit",
+    "readback": "10 modules and 30 official-source URLs confirmed"
+  },
+  "dedupe": {
+    "master_pre_c430": "PASS",
+    "partial_c430_replaced_not_duplicated": true,
+    "drive": "PASS",
+    "item_register_881": "PASS",
+    "wp_export": "PASS",
+    "live_cms": "UNVERIFIED_HTTP_503"
+  },
+  "publication_gates": {"real_media_verified": false, "master_logo_verified": false, "no_duplicate_pass": true, "copy_qa_pass": true},
+  "rollback": "Trash only the C432 Drive document and revert the two C432 block-evidence commits; restore master v150."
+}
