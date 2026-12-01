@@ -1,0 +1,25 @@
+{
+  "cycle_id": "C434",
+  "block_id": 75,
+  "title": "Museus de instrumentos, cidades da música e patrimônio sonoro",
+  "checked_at": "2026-12-01T12:59:00-03:00",
+  "countries_or_territories": 10,
+  "editorial_axes": 120,
+  "official_or_institutional_sources": 30,
+  "theme_keys": 10,
+  "source_file": "C434_BLOCK75_PASS_ONLY.md",
+  "source_size_bytes": 27042,
+  "source_sha256": "794ab69a6e3ae1f4c65fd2213f2c7819c6e6754f4113606950d1f24a170dea0e",
+  "drive_document_id": "1CEJqOzoDiTKmMBpFCPMu0xay2EfAEjcTC0EMEGfhavw",
+  "drive_revision_id": "1",
+  "drive_readback": {
+    "country_modules": 10,
+    "editorial_axes": 120,
+    "source_urls": 30,
+    "theme_keys": 10
+  },
+  "published": false,
+  "live_cms_dedupe_pass": false,
+  "media_status": "HOLD",
+  "rollback": "Trash only Drive document 1CEJqOzoDiTKmMBpFCPMu0xay2EfAEjcTC0EMEGfhavw and revert the receipt/audit commits."
+}
