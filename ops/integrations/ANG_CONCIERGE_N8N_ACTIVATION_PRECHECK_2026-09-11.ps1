@@ -1,9 +1,17 @@
 param(
   [string]$N8nBaseUrl = "https://ananza.app.n8n.cloud",
-  [string]$WorkflowId = "FzQQYBrgzo2wU8bm"
+  [string]$WorkflowId = "CG2Rswart3jyS8HJ"
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Candidate Concierge V5 from the 2026-09-30 backup (C432 audit).
+# Social executor IDs must never be queried as Concierge candidates.
+# Read-only structural precheck: no registration, activation or message send.
+if ($WorkflowId -ne 'CG2Rswart3jyS8HJ') {
+  Write-Output 'PRECHECK=BLOCKED_UNCONFIRMED_CONCIERGE_WORKFLOW_ID'
+  exit 6
+}
 
 if (-not $env:N8N_API_KEY) {
   Write-Output 'PRECHECK=BLOCKED_N8N_API_KEY_MISSING'
@@ -28,7 +36,8 @@ if (-not $wf.id -or $wf.id -ne $WorkflowId) {
 $json = $wf | ConvertTo-Json -Depth 100
 $checks = [ordered]@{
   workflow_id_ok = ($wf.id -eq $WorkflowId)
-  forbidden_workflow_absent = ($json -notmatch 'n5MIoBQbV5DpWp7H')
+  social_workflows_absent = ($json -notmatch 'n5MIoBQbV5DpWp7H|FzQQYBrgzo2wU8bm')
+  concierge_name_present = ($wf.name -match 'Concierge' -and $wf.name -match 'V5')
   phone_number_id_present = ($json -match '2449778815107389')
   expected_e164_present = ($json -match '551940404293')
   meta_credential_alias_present = ($json -match 'meta_whatsapp_auth')
@@ -49,5 +58,5 @@ if ($failed.Count -gt 0) {
   exit 5
 }
 
-Write-Output 'PRECHECK=PASS_READY_FOR_MANUAL_ACTIVATION_AND_REAL_MESSAGE_TEST'
-Write-Output 'NEXT=Activate only after confirming credential/variables in n8n UI; then send one real WhatsApp message and require inbound execution plus outbound wamid.'
+Write-Output 'PRECHECK=STRUCTURAL_PASS_ONLY'
+Write-Output 'NEXT=Confirm current WABA and phone ID ownership in Meta; validate GET handshake, raw-body HMAC rejection, persistent idempotency, error workflow and isolated inbound/outbound before any activation.'
