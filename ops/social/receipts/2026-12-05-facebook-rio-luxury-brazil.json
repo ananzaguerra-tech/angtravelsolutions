@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "page_name": "ANG TRAVEL",
+  "page_id": "353450855530042",
+  "unit": "ANG Luxury Brazil",
+  "language": "en",
+  "paid_media": false,
+  "master_drive_id": "1UAdgaulsz1YCFTUmMpkUoEe8D_OzbK7m",
+  "master_sha256": "632c4413607488df9e42ddfe537a4b7b0b73823133d41302dd692e83a5cf7fd3",
+  "feed": {
+    "post_id": "353450855530042_1694284119375490",
+    "photo_id": "1694284086042160",
+    "wp_media_id": 153749,
+    "permalink": "https://www.facebook.com/100063817540108/posts/1694284119375490/",
+    "verification": "Public logged-out Facebook view showed full copy, verified page and published photo.",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset,_Brazil.jpg",
+    "license": "CC0-1.0",
+    "dimensions": [
+      1080,
+      1350
+    ]
+  },
+  "story": {
+    "post_id": "1175006478336797",
+    "photo_id": "1694286299375272",
+    "wp_media_id": 153753,
+    "verification": "Facebook publishing connector returned Published photo story, photo id and post id.",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Rio_de_Janeiro_at_dusk_from_Sugarloaf_Mountain,_Brazil.jpg",
+    "license": "CC0-1.0",
+    "dimensions": [
+      1080,
+      1920
+    ]
+  },
+  "instagram": "Luxury Brazil account not listed in connected accounts. Do not cross-post this unit's media to @angtravelbr."
+}
