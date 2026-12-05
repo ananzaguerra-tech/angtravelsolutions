@@ -45,8 +45,15 @@ function classifyAccountUpdates(payload, authenticated, cfg) {
   }
   return results;
 }
-function dispatchGate(snapshot) {
-  // Trusted persisted state only. Missing, stale or unverified evidence is HOLD.
+function dispatchGate(snapshot, nowSec, maxEvidenceAgeSec) {
+  // Trusted persisted state and server clock only; never take these from a webhook.
+  // Operator must configure a finite evidence lifetime; no implicit default.
+  // evidenceDeadlineSec is the earliest applicable verified credential/data-access
+  // or operational evidence deadline (not a raw Meta expires_at=0).
+  const positive = n => Number.isSafeInteger(n) && n > 0;
+  if (![nowSec,maxEvidenceAgeSec,snapshot?.verifiedAtSec,snapshot?.evidenceDeadlineSec].every(positive)) return "HOLD";
+  if (snapshot.verifiedAtSec>nowSec || nowSec-snapshot.verifiedAtSec>=maxEvidenceAgeSec ||
+      nowSec>=snapshot.evidenceDeadlineSec) return "HOLD";
   return snapshot?.hold === false && snapshot?.revalidated === true &&
     Number.isSafeInteger(snapshot?.revision) && snapshot.revision>=1 &&
     snapshot.revision===snapshot.approvedRevision ? "ALLOW_CLAIM" : "HOLD";
@@ -65,7 +72,8 @@ function selftest(){
  const wrap=(event,entryId="101",extra={},time=123)=>({object:"whatsapp_business_account",entry:[{id:entryId,time,changes:[{field:"account_update",value:{event,...extra}}]}]});
  const w={waba_info:{waba_id:"101",owner_business_id:"202",partner_app_id:"303"}};
  const classify=(...args)=>classifyAccountUpdates(wrap(...args),true,cfg);
- const ok={hold:false,revalidated:true,revision:4,approvedRevision:4};
+ const ok={hold:false,revalidated:true,revision:4,approvedRevision:4,verifiedAtSec:100,evidenceDeadlineSec:200};
+ const gate=s=>dispatchGate(s,120,60);
  const checks=[];
  const check=(n,b)=>{if(!b)throw new Error(n);checks.push(n)};
  const throws=f=>{try{f();return false}catch{return true}};
@@ -82,18 +90,28 @@ function selftest(){
  check("target app revoked",classify("PARTNER_APP_UNINSTALLED","404",w)[0].scope==="MATCH");
  check("invalid timestamp quarantine",classify("ACCOUNT_OFFBOARDED","101",{},null)[0].scope==="AMBIGUOUS");
  check("pricing event not disconnect",classify("VOLUME_BASED_PRICING_TIER_UPDATE").length===0);
- check("unknown gate blocked",dispatchGate(null)==="HOLD");
- check("approved revision claim",dispatchGate(ok)==="ALLOW_CLAIM");
+ check("unknown gate blocked",gate(null)==="HOLD");
+ check("approved revision claim",gate(ok)==="ALLOW_CLAIM");
  const stopped=applyAccountEvents(ok,classify("ACCOUNT_OFFBOARDED"));
- check("disconnect invalidates prior approval",dispatchGate(stopped)==="HOLD"&&stopped.revision===5);
- check("reconnect cannot release",dispatchGate(applyAccountEvents(stopped,classify("ACCOUNT_RECONNECTED")))==="HOLD");
- check("late event cannot release",dispatchGate(applyAccountEvents(ok,classify("ACCOUNT_OFFBOARDED","101",{},1)))==="HOLD");
- check("unrelated event preserves state",dispatchGate(applyAccountEvents(ok,[]))==="ALLOW_CLAIM");
- check("stale approval rejected",dispatchGate({...ok,revision:5})==="HOLD");
+ check("disconnect invalidates prior approval",gate(stopped)==="HOLD"&&stopped.revision===5);
+ check("reconnect cannot release",gate(applyAccountEvents(stopped,classify("ACCOUNT_RECONNECTED")))==="HOLD");
+ check("late event cannot release",gate(applyAccountEvents(ok,classify("ACCOUNT_OFFBOARDED","101",{},1)))==="HOLD");
+ check("unrelated event preserves state",gate(applyAccountEvents(ok,[]))==="ALLOW_CLAIM");
+ check("stale approval rejected",gate({...ok,revision:5})==="HOLD");
  check("batch holds despite reconnection",applyAccountEvents(ok,[...classify("ACCOUNT_OFFBOARDED"),...classify("ACCOUNT_RECONNECTED")]).hold===true);
+ check("legacy snapshot without timestamps denied",gate({hold:false,revalidated:true,revision:4,approvedRevision:4})==="HOLD");
+ check("missing clock denied",dispatchGate(ok,undefined,60)==="HOLD");
+ check("missing freshness policy denied",dispatchGate(ok,120,undefined)==="HOLD");
+ check("zero freshness policy denied",dispatchGate(ok,120,0)==="HOLD");
+ check("future evidence denied",gate({...ok,verifiedAtSec:121})==="HOLD");
+ check("evidence age at boundary denied",dispatchGate(ok,160,60)==="HOLD");
+ check("deadline at boundary denied",dispatchGate(ok,200,1000)==="HOLD");
+ check("expired credential deadline denies recent evidence",gate({...ok,evidenceDeadlineSec:119})==="HOLD");
+ check("fresh evidence before both boundaries allowed",dispatchGate(ok,159,60)==="ALLOW_CLAIM");
+ check("invalid fractional evidence timestamp denied",gate({...ok,verifiedAtSec:100.5})==="HOLD");
  return checks;
 }
 if (typeof module !== "undefined") {
  module.exports={classifyAccountUpdates,dispatchGate,applyAccountEvents,selftest};
- if (require.main===module) console.log(selftest().length+"/21 PASS (synthetic only)");
+ if (require.main===module) console.log(selftest().length+"/31 PASS (synthetic only)");
 }
