@@ -12,8 +12,12 @@
 // verify international reception and no incremental fees, route only authorized callers to a human,
 // preserve and restore URA routing; no OTP in logs, no duplicate ticket, no deletion or migration.
 // GET success is not proof of send permissions, HMAC, webhook delivery, cost zero, or E2E.
+// https://developers.facebook.com/docs/graph-api/reference/debug_token/ — official token metadata.
+// Inspect the exact credential locally using authorized official debugger; verify app_id, validity,
+// expiry/data expiry, management and messaging scopes, and granular target IDs where applicable.
+// Do not paste tokens, secrets or debugger payloads into tickets, git, or chat.
 async function inspectMeta(cfg,transport){
- const r={case:"2832394223808758",checks:{},decision:"HOLD",productionReady:false};
+ const r={case:"2832394223808758",checks:{},decision:"HOLD",productionReady:false,preflightComplete:false,assetPreflightComplete:false,credentialEvidence:{tokenAppBinding:"UNVERIFIED",tokenValidity:"UNVERIFIED",messagingScope:"UNVERIFIED",managementScope:"UNVERIFIED",targetScope:"UNVERIFIED"}};
  const {version,waba,phone,app,expectedNumber,token}=cfg;
  if(!/^v\d+\.\d+$/.test(version||"")||![waba,phone,app].every(x=>typeof x==="string"&&/^\d+$/.test(x))||!/^\+[1-9]\d{7,14}$/.test(expectedNumber||"")||!token?.trim()){r.reason="MISSING_AUTHORIZED_CONFIG";return r}
  async function read(label,route,params={}){
@@ -51,10 +55,13 @@ async function inspectMeta(cfg,transport){
  const profile=await read("business_profile",phone+"/whatsapp_business_profile",{fields:"messaging_product,vertical,websites,about,description"});
  const row=Array.isArray(profile?.data)&&profile.data.length===1?profile.data[0]:null;
  r.profile={readable:row?.messaging_product==="whatsapp",travelCategory:row?.vertical==="TRAVEL",websitePresent:Array.isArray(row?.websites)&&row.websites.some(x=>typeof x==="string"&&(x.startsWith("https://")||x.startsWith("http://"))),aboutPresent:typeof row?.about==="string"&&!!row.about.trim(),descriptionPresent:typeof row?.description==="string"&&!!row.description.trim()};
- r.preflightComplete=r.state.connected&&r.state.codeVerified&&subscribed===true&&r.profile.readable===true;
+ // A successful GET and separate app membership do not bind the token to that app.
+ // Require official Access Token Debugger evidence for the same credential before operational approval.
+ // This script deliberately never transmits an additional token via a URL or records debugger output.
+ r.assetPreflightComplete=r.state.connected&&r.state.codeVerified&&subscribed===true&&r.profile.readable===true;
  r.webhookSubscription=subscribed===true?"SUBSCRIBED_NOT_DELIVERY_PROOF":subscribed===false?"NOT_SUBSCRIBED":"UNKNOWN";
 
- if(r.state.coexistence){r.decision="COEXISTENCE_CONFIRMED_DO_NOT_REGISTER";r.reason=r.preflightComplete?"CHECK_WEBHOOK_AND_E2E_SEPARATELY":"COEXISTENCE_PRESENT_PREFLIGHT_INCOMPLETE";return r}
+ if(r.state.coexistence){r.decision="COEXISTENCE_CONFIRMED_DO_NOT_REGISTER";r.reason=r.assetPreflightComplete?"ASSET_CHECKS_COMPLETE_TOKEN_BINDING_UNVERIFIED":"COEXISTENCE_PRESENT_PREFLIGHT_INCOMPLETE";return r}
  if(c.is_on_biz_app===true){r.decision="PRESERVE_APP_USE_ELIGIBLE_EMBEDDED_SIGNUP_ONLY";return r}
  if(r.state.codeVerified){r.decision="NO_NEW_OTP";return r}
  r.reason="UNKNOWN_ELIGIBILITY_USE_OFFICIAL_SUPPORT";return r;
@@ -87,8 +94,10 @@ async function selftest(){
  m=mock({profile:{error:{code:200,message:cfg.token}}});r=await inspectMeta(cfg,m.fn);check(!r.profile.readable&&!r.preflightComplete&&r.decision==="COEXISTENCE_CONFIRMED_DO_NOT_REGISTER","profile permissions independent");
  m=mock({phone:{id:"202",display_phone_number:"+5511999990000",status:"DISCONNECTED",code_verification_status:"VERIFIED"}});r=await inspectMeta(cfg,m.fn);check(!r.preflightComplete&&r.decision==="COEXISTENCE_CONFIRMED_DO_NOT_REGISTER","disconnected not ready");
  m=mock({profile:{data:[]}});r=await inspectMeta(cfg,m.fn);check(!r.profile.readable&&!r.preflightComplete,"empty profile");
- m=mock();r=await inspectMeta(cfg,m.fn);check(r.preflightComplete&&r.profile.travelCategory&&r.profile.websitePresent&&!JSON.stringify(r).includes("example.invalid")&&!JSON.stringify(r).includes("fixture"),"profile redaction and preflight");
+ m=mock();r=await inspectMeta(cfg,m.fn);check(r.assetPreflightComplete&&r.profile.travelCategory&&r.profile.websitePresent&&!JSON.stringify(r).includes("example.invalid")&&!JSON.stringify(r).includes("fixture"),"profile redaction and preflight");
  m=mock({apps:{error:{code:200}}});r=await inspectMeta(cfg,m.fn);check(r.webhookSubscription==="UNKNOWN"&&r.state.coexistence&&!r.preflightComplete,"unknown subscription not negative coexistence");
+ check(r.credentialEvidence.tokenAppBinding==="UNVERIFIED"&&!r.preflightComplete&&!r.productionReady,"GET never proves token binding");
+ m=mock();r=await inspectMeta(cfg,m.fn);check(r.assetPreflightComplete&&!r.preflightComplete&&r.reason==="ASSET_CHECKS_COMPLETE_TOKEN_BINDING_UNVERIFIED","asset pass is not operational pass");
  return n;
 }
 async function main(){
@@ -96,7 +105,7 @@ async function main(){
  if(!process.argv.includes('--live')){console.log('HOLD: explicit --live required');process.exitCode=2;return}
  const e=process.env;
  const r=await inspectMeta({version:e.ANG_META_GRAPH_VERSION,waba:e.ANG_META_WABA_ID,phone:e.ANG_META_PHONE_ID,app:e.ANG_META_APP_ID,expectedNumber:e.ANG_META_EXPECTED_E164,token:e.ANG_META_TOKEN},(url,opts)=>fetch(url,{...opts,signal:AbortSignal.timeout(15000)}));
- console.log(JSON.stringify(r,null,2));process.exitCode=r.decision==='COEXISTENCE_CONFIRMED_DO_NOT_REGISTER'&&r.preflightComplete?0:2;
+ console.log(JSON.stringify(r,null,2));process.exitCode=2; // live inspection is partial until credential binding is independently proven
 }
 if(require.main===module)main().catch(()=>{console.error('HOLD: diagnostic failed');process.exitCode=2});
 module.exports={inspectMeta,selftest};
