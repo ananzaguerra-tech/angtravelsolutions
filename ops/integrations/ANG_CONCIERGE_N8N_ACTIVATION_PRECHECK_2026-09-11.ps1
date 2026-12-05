@@ -13,16 +13,23 @@ if ($WorkflowId -ne 'CG2Rswart3jyS8HJ') {
   exit 6
 }
 
+# Never forward the API key to an alternate origin or a redirected URL.
+# Exact allowlist by design; any future instance migration needs separate approval.
+if ($N8nBaseUrl -cne 'https://ananza.app.n8n.cloud') {
+  Write-Output 'PRECHECK=BLOCKED_UNAPPROVED_N8N_ORIGIN'
+  exit 7
+}
+
 if (-not $env:N8N_API_KEY) {
   Write-Output 'PRECHECK=BLOCKED_N8N_API_KEY_MISSING'
   exit 2
 }
 
 $headers = @{ 'X-N8N-API-KEY' = $env:N8N_API_KEY }
-$wfUrl = "$N8nBaseUrl/api/v1/workflows/$WorkflowId"
+$wfUrl = "https://ananza.app.n8n.cloud/api/v1/workflows/$WorkflowId"
 
 try {
-  $wf = Invoke-RestMethod -Method Get -Uri $wfUrl -Headers $headers -TimeoutSec 30
+  $wf = Invoke-RestMethod -Method Get -Uri $wfUrl -Headers $headers -TimeoutSec 30 -MaximumRedirection 0 -UseBasicParsing
 } catch {
   Write-Output 'PRECHECK=BLOCKED_N8N_API_UNREACHABLE_OR_UNAUTHORIZED'
   exit 3
