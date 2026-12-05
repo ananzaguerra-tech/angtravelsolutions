@@ -51,6 +51,8 @@ $checks = [ordered]@{
   verify_token_reference_present = ($json -match 'META_VERIFY_TOKEN')
   outbound_node_present = ($json -match 'Send WhatsApp Reply')
   inbound_node_present = ($json -match 'Meta WhatsApp Inbound POST')
+  # Cloud Starter does not include custom variables; do not silently take the fallback route.
+  no_paid_custom_variable_dependency = ($json -notmatch '\$vars\.(ANG_CONCIERGE_WORKFLOW_ID|META_GRAPH_VERSION)\b')
 }
 
 $failed = @($checks.GetEnumerator() | Where-Object { -not $_.Value })
@@ -61,6 +63,10 @@ foreach ($c in $checks.GetEnumerator()) {
 Write-Output ("WORKFLOW_ACTIVE={0}" -f $wf.active)
 
 if ($failed.Count -gt 0) {
+  if (-not $checks.no_paid_custom_variable_dependency) {
+    Write-Output 'BLOCKER=STARTER_CUSTOM_VARIABLE_DEPENDENCY_REVIEW'
+    Write-Output 'NEXT=Verify live plan; on Starter use verified nonsecret configuration and a verified child-workflow selector, not a paid upgrade. Export before editing; retain managed credentials.'
+  }
   Write-Output 'PRECHECK=FAIL_CLOSED'
   exit 5
 }
