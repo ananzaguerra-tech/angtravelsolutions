@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "page_id": "353450855530042",
+  "unit": "ANG Luxury Brazil",
+  "paid_media": false,
+  "readback": "Each public Facebook page opened signed out and matched page title, opening text and post ID.",
+  "posts": [
+    {
+      "name": "Lençóis Maranhenses",
+      "id": "353450855530042_1694288702708365",
+      "photo_id": "1694288682708367",
+      "media_id": 153754,
+      "url": "https://www.facebook.com/100063817540108/posts/1694288702708365/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lagoon_in_curved_sanddunes,_Lençóis_Maranhenses.jpg",
+      "source_license": "CC0 1.0",
+      "editorial": "https://whc.unesco.org/en/list/1611/"
+    },
+    {
+      "name": "Iguaçu & Iguazú",
+      "id": "353450855530042_1694288836041685",
+      "photo_id": "1694288819375020",
+      "media_id": 153755,
+      "url": "https://www.facebook.com/100063817540108/posts/1694288836041685/",
+      "source": "https://commons.wikimedia.org/wiki/File:Iguazu_falls_01.jpg",
+      "source_license": "CC0 1.0",
+      "editorial": "https://whc.unesco.org/en/list/303/"
+    }
+  ]
+}
