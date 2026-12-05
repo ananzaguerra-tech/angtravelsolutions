@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "method": "Anonymous GET without cookies, redirects followed from project Windows computer",
+  "routes": [
+    [
+      "/",
+      503,
+      "/"
+    ],
+    [
+      "/acesso-ang/",
+      503,
+      "/"
+    ],
+    [
+      "/conteudo-global/",
+      503,
+      "/"
+    ],
+    [
+      "/area-restrita/",
+      200,
+      "/wp-login.php (reauth, redirect back to restricted page)"
+    ],
+    [
+      "/fale-conosco/",
+      200,
+      "/fale-conosco/"
+    ]
+  ],
+  "contact": {
+    "robots": "index, follow",
+    "prohibited_labels_found": 0,
+    "form_fields_verified": [
+      "ang_secure_form_nonce",
+      "ang_website",
+      "ang_consent"
+    ],
+    "second_form": "data-ang-form",
+    "submission_tested": false
+  },
+  "go_live_verified": false
+}
