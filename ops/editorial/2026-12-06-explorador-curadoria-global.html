@@ -1,6 +1,15 @@
+<!-- wp:html -->
 <section id="ang-explorador"><h2>Explorar a Curadoria Global</h2>
 <p>Escolha o país e depois a cidade ou região. Os links levam diretamente ao ponto turístico, hotel, restaurante ou trecho do roteiro.</p>
+<div data-ang-filtros="1" hidden style="margin:16px 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px">
+<label for="ang-filtro-pais">País<select id="ang-filtro-pais" style="display:block;width:100%"></select></label>
+<label for="ang-filtro-cidade">Cidade ou região<select id="ang-filtro-cidade" style="display:block;width:100%"></select></label>
+<label for="ang-filtro-tipo">Categoria<select id="ang-filtro-tipo" style="display:block;width:100%"></select></label>
+<label for="ang-filtro-ponto">Nome do lugar<input id="ang-filtro-ponto" type="search" style="display:block;width:100%"></label>
+</div><p><button type="button" id="ang-filtro-limpar">Limpar filtros</button> <span id="ang-filtro-total" role="status" aria-live="polite"></span></p></div>
 <details><summary><strong>Brasil</strong></summary><details><summary>Campinas</summary><ul><li><a href="/campinas-guia-de-viagem/#taquaral">Lagoa do Taquaral</a> <small>· Parques</small></li><li><a href="/campinas-guia-de-viagem/#centro">Centro e Bosque dos Jequitibás</a> <small>· Roteiros</small></li></ul></details>
+<details><summary>Guarulhos</summary><ul><li><a href="/aeroporto-de-guarulhos-terminais-conexoes-e-salas-vip/#terminais">Aeroporto Internacional de São Paulo/Guarulhos</a> <small>· Aeroportos</small></li><li><a href="/aeroporto-de-guarulhos-terminais-conexoes-e-salas-vip/#vip">Salas VIP do Aeroporto de Guarulhos</a> <small>· Salas VIP</small></li></ul></details>
 <details><summary>Rota Ecológica dos Milagres</summary><ul><li><a href="/nannai-milagres-slow-luxury-gastronomia-e-a-paisagem-da-costa-dos-corais/">NANNAI Milagres</a> <small>· Hotéis</small></li></ul></details>
 <details><summary>Rio de Janeiro</summary><ul><li><a href="/restaurantes-michelin-2026-sao-paulo-rio-de-janeiro/#rio">Seleção MICHELIN no Rio</a> <small>· Restaurantes</small></li></ul></details>
 <details><summary>São Paulo</summary><ul><li><a href="/parque-ibirapuera-em-sao-paulo-roteiro-de-arte-museus-e-jardins/#parque">Parque Ibirapuera</a> <small>· Parques</small></li><li><a href="/parque-ibirapuera-em-sao-paulo-roteiro-de-arte-museus-e-jardins/#museus">Museu Afro Brasil Emanoel Araujo e MAM São Paulo</a> <small>· Museus</small></li><li><a href="/parque-ibirapuera-em-sao-paulo-roteiro-de-arte-museus-e-jardins/#museus">Fundação Bienal de São Paulo</a> <small>· Eventos</small></li><li><a href="/restaurantes-michelin-2026-sao-paulo-rio-de-janeiro/#sp">Seleção MICHELIN em São Paulo</a> <small>· Restaurantes</small></li><li><a href="/parque-ibirapuera-em-sao-paulo-roteiro-de-arte-museus-e-jardins/#estadia">Rosewood São Paulo</a> <small>· Hotéis</small></li></ul></details></details>
@@ -13,4 +22,92 @@
 <details><summary><strong>Tchéquia</strong></summary><details><summary>Praga</summary><ul><li><a href="/praga-petrin-e-o-observatorio-stefanik/">Petřín e Observatório Štefánik</a> <small>· Pontos turísticos</small></li></ul></details></details>
 <h3>Planejamento de viagem</h3>
 <ul><li><a href="/salas-vip/">Salas VIP · elegibilidade e condições de acesso</a></li><li><a href="/campinas-guia-de-viagem/#planejamento">Mobilidade e planejamento em Campinas</a></li><li><a href="/lisboa-portugal-pracas-museus-e-agenda-cultural/#agenda-cultural">Agenda cultural e planejamento em Lisboa</a></li><li><a href="/welcome-to-new-york-the-met-bryant-park-and-the-high-line/#planning">Planning your visit to New York · em inglês</a></li></ul>
+<script>
+(() => {
+  const root = document.getElementById('ang-explorador');
+  if (!root) return;
+  const controls = root.querySelector('[data-ang-filtros]');
+  const country = root.querySelector('#ang-filtro-pais');
+  const city = root.querySelector('#ang-filtro-cidade');
+  const category = root.querySelector('#ang-filtro-tipo');
+  const search = root.querySelector('#ang-filtro-ponto');
+  const count = root.querySelector('#ang-filtro-total');
+  if (!controls || !country || !city || !category || !search || !count) return;
+
+  const groups = [...root.querySelectorAll(':scope > details')];
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const name = group => group.querySelector(':scope > summary').textContent.trim();
+  const entries = groups.flatMap(group => [...group.querySelectorAll('li')].map(item => {
+    const cityGroup = item.closest('details');
+    return {
+      item, group, cityGroup,
+      country: name(group),
+      city: cityGroup === group ? '' : name(cityGroup),
+      category: item.querySelector('small').textContent.replace('·', '').trim(),
+      point: normalize(item.querySelector('a').textContent)
+    };
+  }));
+
+  function options(select, values, label) {
+    const previous = select.value;
+    select.replaceChildren(new Option(label, ''));
+    [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(value => {
+      select.add(new Option(value, value));
+    });
+    if ([...select.options].some(option => option.value === previous)) select.value = previous;
+  }
+
+  options(country, entries.map(entry => entry.country), 'Todos os países');
+  options(category, entries.map(entry => entry.category), 'Todas as categorias');
+  const updateCities = () => options(city, entries.filter(entry => !country.value || entry.country === country.value).map(entry => entry.city), 'Todas as cidades e regiões');
+  updateCities();
+
+  function filter() {
+    const query = normalize(search.value);
+    const active = Boolean(country.value || city.value || category.value || query);
+    const visibleGroups = new Set();
+    const visibleCities = new Set();
+    let total = 0;
+
+    entries.forEach(entry => {
+      const visible = (!country.value || entry.country === country.value)
+        && (!city.value || entry.city === city.value)
+        && (!category.value || entry.category === category.value)
+        && entry.point.includes(query);
+      entry.item.hidden = !visible;
+      if (visible) {
+        visibleGroups.add(entry.group);
+        visibleCities.add(entry.cityGroup);
+        total++;
+      }
+    });
+
+    groups.forEach(group => {
+      group.hidden = !visibleGroups.has(group);
+      group.open = active && !group.hidden;
+      group.querySelectorAll('details').forEach(cityGroup => {
+        cityGroup.hidden = !visibleCities.has(cityGroup);
+        cityGroup.open = active && !cityGroup.hidden;
+      });
+    });
+    count.textContent = total === 0 ? 'Nenhum resultado. Ajuste os filtros.' : total + (total === 1 ? ' resultado' : ' resultados');
+  }
+
+  country.addEventListener('change', () => { updateCities(); filter(); });
+  city.addEventListener('change', filter);
+  category.addEventListener('change', filter);
+  search.addEventListener('input', filter);
+  root.querySelector('#ang-filtro-limpar').addEventListener('click', () => {
+    country.value = '';
+    category.value = '';
+    search.value = '';
+    city.value = '';
+    updateCities();
+    filter();
+  });
+  controls.hidden = false;
+  filter();
+})();
+</script>
 </section>
+<!-- /wp:html -->
