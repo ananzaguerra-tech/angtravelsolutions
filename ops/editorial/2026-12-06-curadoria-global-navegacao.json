@@ -1,0 +1,27 @@
+[
+  {
+    "post_id": "2866",
+    "old_text": "<a class=\"ang-btn ghost\" href=\"/destinos/\">Explorar curadoria</a>",
+    "new_text": "<a class=\"ang-btn ghost\" href=\"/conteudo-global/#ang-explorador\">Explorar curadoria</a>"
+  },
+  {
+    "post_id": "2108",
+    "old_text": "<p><a class=\"ang-btn\" href=\"/area-restrita/\">Entrar na Área do Agente</a></p>",
+    "new_text": "<p><a class=\"ang-btn\" href=\"/conteudo-global/#ang-explorador\">Explorar por país, cidade e ponto turístico</a></p><p><a class=\"ang-btn\" href=\"/area-restrita/\">Entrar na Área do Agente</a></p>"
+  },
+  {
+    "post_id": "81898",
+    "old_text": "<div class=\"ang-agent-actions\"><a class=\"ang-agent-btn\" href=\"/area-restrita/\">Abrir Área Restrita completa</a><a class=\"ang-agent-btn ghost\" href=\"/area-restrita/#treinamentos-ang\">Abrir treinamentos</a><a class=\"ang-agent-btn ghost\" href=\"/fale-conosco/\">Pedir ajuda com o acesso</a></div>",
+    "new_text": "<div class=\"ang-agent-actions\"><a class=\"ang-agent-btn\" href=\"/area-restrita/\">Abrir Área Restrita completa</a><a class=\"ang-agent-btn ghost\" href=\"/area-restrita/#treinamentos-ang\">Abrir treinamentos</a><a class=\"ang-agent-btn ghost\" href=\"/fale-conosco/\">Pedir ajuda com o acesso</a><a class=\"ang-agent-btn ghost\" href=\"/conteudo-global/#ang-explorador\">Explorar Curadoria Global</a></div>"
+  },
+  {
+    "post_id": "2109",
+    "old_text": "<a class=\"ang-secure-card is-live\" href=\"/curadoria-global/\"><span class=\"num\">31</span><span class=\"status\">Conteúdo público</span><h3>Curadoria Global</h3><p>Landing editorial pública; explorador País → Cidade e módulos operacionais seguem em homologação.</p></a>",
+    "new_text": "<a class=\"ang-secure-card is-live\" href=\"/conteudo-global/#ang-explorador\"><span class=\"num\">31</span><span class=\"status\">Conteúdo público</span><h3>Curadoria Global</h3><p>Pesquise guias por país, cidade, categoria e nome do lugar.</p></a>"
+  },
+  {
+    "post_id": "104",
+    "old_text": "fornecedores e serviços premium.</p>",
+    "new_text": "fornecedores e serviços premium.</p><p><a href=\"/conteudo-global/#ang-explorador\">Explorar por país, cidade e ponto turístico</a></p>"
+  }
+]
