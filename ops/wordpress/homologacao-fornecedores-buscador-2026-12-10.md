@@ -31,3 +31,10 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 - https://duffel.com/pricing
 - https://duffel.com/flights/order-management
 - https://mystifly.com/
+
+## Evidências da ANG · 06/12/2026
+
+- OTT/TravelLink: o protocolo 93979 foi marcado como resolvido pelo suporte. Essa marca não comprova habilitação de XML/API. A resposta disponível encaminha a solicitação da agência ao suporte.
+- OTT/TravelLink: o protocolo 95070 já tem um rascunho de acompanhamento na caixa da ANG, referente à rejeição de acesso no EasyTKT. Nenhum novo e-mail foi enviado nesta verificação.
+- Na busca direcionada por mensagens sobre acesso à API e sandbox, não foi encontrada autorização de produção da ANG, confirmação de custo ou acesso de teste para os demais candidatos.
+- WordPress C462: a Home identifica cotação assistida e continua em manutenção para visitantes. O console /nova-cotacao/ continua protegido. A interface não anuncia integração com a WOOBA nem pesquisas ao vivo.
