@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "Matriz fail-closed de certificação do buscador ANG",
-  "checked_at": "2026-12-07T10:10:00-03:00",
+  "checked_at": "2026-12-07T10:09:07-03:00",
   "environment": "staging",
   "production_authorized": false,
   "cost_commitment_authorized": false,
