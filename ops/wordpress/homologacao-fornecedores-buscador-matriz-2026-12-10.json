@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "Matriz fail-closed de certificação do buscador ANG",
-  "checked_at": "2026-12-07T10:09:07-03:00",
+  "checked_at": "2026-12-07T11:01:02-03:00",
   "environment": "staging",
   "production_authorized": false,
   "cost_commitment_authorized": false,
@@ -148,7 +148,10 @@
     {
       "vendor_key": "orinter",
       "products": ["Orinter portal", "Orinter terrestrial inventory"],
-      "portal_evidence": {"state": "PARTIAL", "detail": "Relacionamento operacional existente não prova direito de API pública."},
+      "portal_evidence": {
+        "state": "REACHABLE_LOGIN_BOUNDARY",
+        "detail": "A rota oficial https://online.orinter.com.br/infotravel/ respondeu HTTP 200 no dispositivo autorizado DESKTOP-VF281R7 em 07/12/2026. A observação comprova somente disponibilidade do portal; não comprova sessão autenticada, inventário ao vivo, API, sandbox, custo, emissão ou pós-venda."
+      },
       "api_evidence": {"state": "HOLD", "detail": "Escopo técnico e uso no portal próprio não comprovados."},
       "sandbox": {"state": "HOLD", "evidence_id": null},
       "production": {"state": "HOLD", "evidence_id": null},
@@ -156,8 +159,11 @@
       "repricing": {"state": "HOLD"},
       "issuance": {"state": "NOT_APPLICABLE_FOR_TERRESTRIAL"},
       "post_sale": {"state": "HOLD"},
-      "evidence_refs": [],
-      "public_sources": [],
+      "evidence_refs": ["remote-desktop:DESKTOP-VF281R7:2026-12-07T11:01:02-03:00:orinter-head-200"],
+      "public_sources": [
+        "https://online.orinter.com.br/infotravel/",
+        "https://marketing.orinter.com.br/marketing/materiais-orinter/tutorial-orintravel"
+      ],
       "fail_closed_state": "HOLD_CONTRATO_API",
       "next_evidence": "Direito escrito, inventário, reprecificação, cancelamento, reembolso e SLA."
     },
