@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Matriz fail-closed de certificação do buscador ANG",
+  "checked_at": "2026-12-07T10:10:00-03:00",
+  "environment": "staging",
+  "production_authorized": false,
+  "cost_commitment_authorized": false,
+  "live_inventory_claim_authorized": false,
+  "assisted_quote_fallback": {
+    "path": "/nova-cotacao/",
+    "mode": "assisted_quote_only",
+    "must_not_claim_live_search": true,
+    "home_maintenance_required": true
+  },
+  "required_evidence": [
+    "contract_scope_for_ang_cnpj",
+    "portal_right",
+    "api_right",
+    "sandbox_right",
+    "production_right",
+    "own_portal_without_white_label",
+    "brazil_routes_and_carriers",
+    "total_cost_zero",
+    "search_limits",
+    "total_price_and_rules",
+    "repricing",
+    "test_booking",
+    "issuance",
+    "ticket_and_locator_retrieval",
+    "schedule_change_notification",
+    "reissue",
+    "cancellation",
+    "refund_and_chargeback_tracking",
+    "support_sla_and_escalation",
+    "audit_reference"
+  ],
+  "promotion_rule": {
+    "operator": "all",
+    "conditions": [
+      "all_required_evidence_verified",
+      "domestic_and_international_sandbox_cases_pass",
+      "post_sale_incident_case_pass",
+      "credentials_server_side_only",
+      "rbac_and_audit_log_pass",
+      "no_additional_cost",
+      "owner_approval_for_production"
+    ],
+    "default_state": "HOLD"
+  },
+  "vendors": [
+    {
+      "vendor_key": "wooba_travellink",
+      "products": ["Wooba Developer", "TravelLink API"],
+      "portal_evidence": {
+        "state": "PARTIAL",
+        "detail": "Cadastro Developer enviado em 20/08/2026 e convite para apresentação; não prova certificação."
+      },
+      "api_evidence": {
+        "state": "HOLD",
+        "detail": "Protocolo 95070 condiciona credencial OTT ao reconhecimento da ANG como desenvolvedora pela Wooba."
+      },
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {"state": "HOLD"},
+      "evidence_refs": ["gmail:1a0392d904f0db56", "gmail:1a02435ec39a6bc7"],
+      "public_sources": [
+        "https://www.wooba.tur.br/developer#developer-travellink",
+        "https://www.wooba.com.br/developer"
+      ],
+      "fail_closed_state": "HOLD_CERTIFICACAO_CREDENCIAL",
+      "next_evidence": "Resposta escrita única sobre certificação, sandbox, portal próprio, custo total e pós-venda."
+    },
+    {
+      "vendor_key": "ott_easytkt",
+      "products": ["EasyTKT portal", "OTT operational access"],
+      "portal_evidence": {
+        "state": "PARTIAL",
+        "detail": "Acesso ou bloqueio no EasyTKT é evidência de portal operacional, não de API."
+      },
+      "api_evidence": {"state": "HOLD", "detail": "Portal EasyTKT não equivale a credencial XML/API."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {"state": "HOLD"},
+      "evidence_refs": ["gmail:1a02435ec39a6bc7"],
+      "public_sources": [],
+      "fail_closed_state": "PORTAL_NAO_EQUIVALE_API",
+      "next_evidence": "Credencial emitida após certificação Wooba e direitos contratuais separados do portal."
+    },
+    {
+      "vendor_key": "rextur_reserva_facil_trend",
+      "products": ["RexturAdvance", "Reserva Fácil", "Trend"],
+      "portal_evidence": {"state": "PARTIAL", "detail": "Plataformas e serviços anunciados publicamente."},
+      "api_evidence": {
+        "state": "PARTIAL",
+        "detail": "API financeira não comprova cobertura de vendas aéreas originadas em todos os canais integrados."
+      },
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {
+        "state": "HOLD",
+        "required_feed_fields": [
+          "locator",
+          "ticket",
+          "passenger",
+          "carrier",
+          "total_price",
+          "payment_method",
+          "fare_rules",
+          "involuntary_change",
+          "reissue",
+          "cancellation",
+          "refund"
+        ]
+      },
+      "evidence_refs": [],
+      "public_sources": [
+        "https://www.rexturadvance.com.br/plataformas-parceiras/",
+        "https://www.rexturadvance.com.br/"
+      ],
+      "fail_closed_state": "NAO_COBRE_CONCILIACAO_AEREA_MULTICANAL",
+      "next_evidence": "Feed/exportação que reconcilie emissão e pós-venda por localizador e bilhete."
+    },
+    {
+      "vendor_key": "esferatur",
+      "products": ["Esferatur"],
+      "portal_evidence": {"state": "PARTIAL", "detail": "Busca, emissão, reemissão, back office e plantão anunciados."},
+      "api_evidence": {"state": "HOLD", "detail": "Documentação e direito da ANG não comprovados."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {"state": "HOLD"},
+      "evidence_refs": [],
+      "public_sources": ["https://www.esferatur.com.br/"],
+      "fail_closed_state": "HOLD_DIREITO_API_SANDBOX",
+      "next_evidence": "Contrato, documentação, sandbox e autorização de portal próprio."
+    },
+    {
+      "vendor_key": "orinter",
+      "products": ["Orinter portal", "Orinter terrestrial inventory"],
+      "portal_evidence": {"state": "PARTIAL", "detail": "Relacionamento operacional existente não prova direito de API pública."},
+      "api_evidence": {"state": "HOLD", "detail": "Escopo técnico e uso no portal próprio não comprovados."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "NOT_APPLICABLE_FOR_TERRESTRIAL"},
+      "post_sale": {"state": "HOLD"},
+      "evidence_refs": [],
+      "public_sources": [],
+      "fail_closed_state": "HOLD_CONTRATO_API",
+      "next_evidence": "Direito escrito, inventário, reprecificação, cancelamento, reembolso e SLA."
+    },
+    {
+      "vendor_key": "expedia_taap_rapid",
+      "products": ["Expedia TAAP", "Expedia Rapid API"],
+      "portal_evidence": {"state": "PARTIAL", "detail": "Conta TAAP existente não prova acesso à Rapid API."},
+      "api_evidence": {"state": "HOLD", "detail": "Contrato Rapid específico ausente."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "BRL", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "NOT_APPLICABLE_FOR_LODGING"},
+      "post_sale": {"state": "HOLD"},
+      "evidence_refs": [],
+      "public_sources": [],
+      "fail_closed_state": "TAAP_NAO_COMPROVA_RAPID",
+      "next_evidence": "Elegibilidade, contrato Rapid, sandbox, custo e pós-venda."
+    },
+    {
+      "vendor_key": "duffel",
+      "products": ["Duffel Flights", "Managed Content"],
+      "portal_evidence": {"state": "NOT_APPLICABLE", "detail": "Avaliação centrada em API."},
+      "api_evidence": {"state": "PUBLIC_ONLY", "detail": "Capacidades públicas não autorizam a ANG em produção."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "BLOCKED_BY_COST", "evidence_id": null},
+      "cost": {
+        "state": "NON_ZERO_PUBLIC_PRICING",
+        "currency": "USD",
+        "total": null,
+        "must_equal_zero": true,
+        "detail": "Tabela pública indica cobrança por pedido e Managed Content."
+      },
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {"state": "PUBLIC_ONLY"},
+      "evidence_refs": [],
+      "public_sources": [
+        "https://duffel.com/pricing",
+        "https://duffel.com/flights/order-management"
+      ],
+      "fail_closed_state": "PRODUCAO_FORA_DO_CRITERIO_CUSTO_ZERO",
+      "next_evidence": "Somente sandbox sem compromisso, se permitido; produção exige nova autorização."
+    },
+    {
+      "vendor_key": "mystifly",
+      "products": ["Mystifly API"],
+      "portal_evidence": {"state": "NOT_APPLICABLE", "detail": "Avaliação centrada em API."},
+      "api_evidence": {"state": "PUBLIC_ONLY", "detail": "Oferta, emissão e pós-venda anunciados; direito da ANG não comprovado."},
+      "sandbox": {"state": "HOLD", "evidence_id": null},
+      "production": {"state": "HOLD", "evidence_id": null},
+      "cost": {"state": "HOLD", "currency": "USD", "total": null, "must_equal_zero": true},
+      "repricing": {"state": "HOLD"},
+      "issuance": {"state": "HOLD"},
+      "post_sale": {"state": "PUBLIC_ONLY", "detail": "Void, reemissão e reembolso anunciados."},
+      "evidence_refs": [],
+      "public_sources": ["https://mystifly.com/"],
+      "fail_closed_state": "HOLD_CUSTO_BRASIL_SANDBOX",
+      "next_evidence": "Preço, operação Brasil, cobertura, sandbox e escalonamento por escrito."
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "DOMESTIC_SANDBOX",
+      "required": true,
+      "steps": ["search", "price_total", "fare_rules", "repricing", "test_booking", "locator", "ticket", "cancel_or_void"],
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "INTERNATIONAL_SANDBOX",
+      "required": true,
+      "steps": ["search", "taxes", "baggage", "fare_rules", "repricing", "test_booking", "locator", "ticket"],
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "POST_SALE_IRREGULAR_OPERATION",
+      "required": true,
+      "steps": ["notification", "audit_reference", "reaccommodation_or_refund", "sla", "escalation", "final_status"],
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "TERRESTRIAL_SANDBOX",
+      "required": true,
+      "steps": ["availability", "total_price", "cancellation_policy", "repricing", "test_booking", "cancel", "refund_tracking"],
+      "state": "NOT_RUN"
+    }
+  ],
+  "global_state": "HOLD_NO_VENDOR_HOMOLOGATED",
+  "rollback": "Delete this staging artifact or restore its previous blob. It does not contain credentials or authorize production."
+}
