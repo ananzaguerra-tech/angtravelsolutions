@@ -1,0 +1,24 @@
+{
+  "wordpressPage": 83181,
+  "verified": true,
+  "evidence": [
+    {
+      "id": "20254",
+      "path": "/toronto-museu-royal-ontario-st-lawrence-distillery/",
+      "h": "<details><summary><strong>Canadá</strong></summary><details><summary>Toronto</summary><ul><li><a href=\"/toronto-museu-royal-ontario-st-lawrence-distillery/\">Toronto: Royal Ontario Museum, St. Lawrence Market e Distillery District</a> <small>· Roteiros</small></li><li><a href=\"/toronto-museu-royal-ontario-st-lawrence-distillery/#rom\">Royal Ontario Museum</a> <small>· Museus</small></li><li><a href=\"/toronto-museu-royal-ontario-st-lawrence-distillery/#mercado\">St. Lawrence Market</a> <small>· Compras</small></li><li><a href=\"/toronto-museu-royal-ontario-st-lawrence-distillery/#distillery\">Distillery District</a> <small>· Patrimônio cultural</small></li></ul></details></details>",
+      "idx": "<li data-iso=\"CA\"><a href=\"#ang-explorador\" data-ang-pais=\"Canadá\">Canadá</a> <small>· Guias disponíveis</small></li>"
+    },
+    {
+      "id": "19414",
+      "path": "/istambul-santa-sofia-mesquita-azul-cisterna/",
+      "h": "<details><summary><strong>Turquia</strong></summary><details><summary>Istambul</summary><ul><li><a href=\"/istambul-santa-sofia-mesquita-azul-cisterna/\">Istambul: Santa Sofia, Mesquita Azul e Cisterna da Basílica</a> <small>· Roteiros</small></li><li><a href=\"/istambul-santa-sofia-mesquita-azul-cisterna/#santa-sofia\">Santa Sofia</a> <small>· Patrimônio cultural</small></li><li><a href=\"/istambul-santa-sofia-mesquita-azul-cisterna/#mesquita-azul\">Mesquita Azul de Sultanahmet</a> <small>· Pontos turísticos</small></li><li><a href=\"/istambul-santa-sofia-mesquita-azul-cisterna/#cisterna\">Cisterna da Basílica</a> <small>· Patrimônio cultural</small></li></ul></details></details>",
+      "idx": "<li data-iso=\"TR\"><a href=\"#ang-explorador\" data-ang-pais=\"Turquia\">Turquia</a> <small>· Guias disponíveis</small></li>"
+    },
+    {
+      "id": "19630",
+      "path": "/cairo-museu-egipcio-cidadela-antigo-cairo/",
+      "h": "<details><summary><strong>Egito</strong></summary><details><summary>Cairo</summary><ul><li><a href=\"/cairo-museu-egipcio-cidadela-antigo-cairo/\">Cairo: Museu Egípcio, Cidadela e antigo Cairo</a> <small>· Roteiros</small></li><li><a href=\"/cairo-museu-egipcio-cidadela-antigo-cairo/#museu-tahrir\">Museu Egípcio da praça Tahrir</a> <small>· Museus</small></li><li><a href=\"/cairo-museu-egipcio-cidadela-antigo-cairo/#cidadela\">Cidadela do Cairo e Mesquita de Muhammad Ali</a> <small>· Patrimônio cultural</small></li><li><a href=\"/cairo-museu-egipcio-cidadela-antigo-cairo/#antigo-cairo\">Antigo Cairo e Museu Copta</a> <small>· Museus</small></li></ul></details></details>",
+      "idx": "<li data-iso=\"EG\"><a href=\"#ang-explorador\" data-ang-pais=\"Egito\">Egito</a> <small>· Guias disponíveis</small></li>"
+    }
+  ]
+}
