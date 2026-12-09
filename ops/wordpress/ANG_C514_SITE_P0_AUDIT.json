@@ -1,0 +1,141 @@
+{
+  "aliases_outside_canonical_inventory": [
+    "https://angtravelsolutions.com.br/blog/",
+    "https://angtravelsolutions.com.br/business-travel-mice/",
+    "https://angtravelsolutions.com.br/travel-celebration/"
+  ],
+  "checked_at": "2026-12-09T13:02:44-03:00",
+  "counts": {
+    "embedded_data_image_references": 9,
+    "global_guide_inventory_rows": 136,
+    "http_000_unresolved": 8,
+    "map_internal_urls": 137,
+    "preview_internal_link_occurrences": 42,
+    "preview_internal_unique_urls": 22,
+    "published_canonical_urls": 134,
+    "technical_aliases": 3,
+    "technical_rows": 137
+  },
+  "cycle": "C514",
+  "decision": "NOT_READY",
+  "duplicate_slugs": {
+    "home": 2
+  },
+  "findings": [
+    {
+      "code": "PREVIEW_NONCANONICAL_INTERNAL_LINKS",
+      "detail": [
+        {
+          "occurrences": 5,
+          "url": "https://angtravelsolutions.com.br/promocoes-de-fornecedores/"
+        },
+        {
+          "occurrences": 1,
+          "url": "https://angtravelsolutions.com.br/yachts/"
+        }
+      ],
+      "safe_staging_fix": {
+        "https://angtravelsolutions.com.br/promocoes-de-fornecedores/": "https://angtravelsolutions.com.br/promocoes-fornecedores/",
+        "https://angtravelsolutions.com.br/yachts/": "https://angtravelsolutions.com.br/yachts-cruzeiros/"
+      },
+      "severity": "P0"
+    },
+    {
+      "code": "HTTP_000_IS_UNRESOLVED_NOT_404",
+      "detail": [
+        {
+          "slug": "revista-ang",
+          "state": "Manutenção",
+          "url": "https://angtravelsolutions.com.br/revista-ang/",
+          "wp_id": "70393"
+        },
+        {
+          "slug": "grupos",
+          "state": "Manutenção",
+          "url": "https://angtravelsolutions.com.br/grupos/",
+          "wp_id": "1824"
+        },
+        {
+          "slug": "servicos-outsourcing",
+          "state": "Manutenção",
+          "url": "https://angtravelsolutions.com.br/servicos-outsourcing/",
+          "wp_id": "102"
+        },
+        {
+          "slug": "kuala-lumpur-klcc-merdeka-batu-caves",
+          "state": "Não verificada",
+          "url": "https://angtravelsolutions.com.br/kuala-lumpur-klcc-merdeka-batu-caves/",
+          "wp_id": "7180"
+        },
+        {
+          "slug": "manila-intramuros-museus-nacionais-binondo",
+          "state": "Não verificada",
+          "url": "https://angtravelsolutions.com.br/manila-intramuros-museus-nacionais-binondo/",
+          "wp_id": "7179"
+        },
+        {
+          "slug": "seul-em-dois-dias-gyeongbokgung-bukchon-dongdaemun",
+          "state": "Não verificada",
+          "url": "https://angtravelsolutions.com.br/seul-em-dois-dias-gyeongbokgung-bukchon-dongdaemun/",
+          "wp_id": "7178"
+        },
+        {
+          "slug": "zagreb-cidade-alta-dolac-museus",
+          "state": "Não verificada",
+          "url": "https://angtravelsolutions.com.br/zagreb-cidade-alta-dolac-museus/",
+          "wp_id": "7177"
+        },
+        {
+          "slug": "varsovia-cidade-velha-polin-lazienki",
+          "state": "Não verificada",
+          "url": "https://angtravelsolutions.com.br/varsovia-cidade-velha-polin-lazienki/",
+          "wp_id": "7176"
+        }
+      ],
+      "severity": "P0"
+    },
+    {
+      "code": "QUOTE_WIDGET_IS_PRESENTATIONAL_ONLY",
+      "detail": {
+        "buttons": 0,
+        "cta_links_to": "https://angtravelsolutions.com.br/fale-conosco/",
+        "forms": 0,
+        "inputs": 0
+      },
+      "severity": "P0"
+    },
+    {
+      "code": "EMBEDDED_MEDIA_HAS_NO_EXTERNAL_TRACEABILITY",
+      "detail": {
+        "embedded_data_image_references": 9,
+        "gradient_only_offer_placeholders": 2,
+        "required_gate": "REAL_MEDIA_VERIFIED plus source/license and official master provenance"
+      },
+      "severity": "P0"
+    },
+    {
+      "code": "PRIVATE_PREVIEW_HAS_NO_CANONICAL_TAG",
+      "detail": "Acceptable only while noindex/nofollow and private; do not deploy this artifact verbatim.",
+      "severity": "INFO"
+    }
+  ],
+  "home_id_100_touched": false,
+  "maintenance_release_authorized": false,
+  "map_missing_canonical_urls": [],
+  "map_unexpected_urls": [],
+  "mobile_static_checks": {
+    "breakpoint_1100_present": true,
+    "breakpoint_420_present": true,
+    "breakpoint_720_present": true,
+    "native_mobile_runtime_verified": false,
+    "viewport_present": true
+  },
+  "naming_static_checks": {
+    "area_do_cliente_occurrences": 0,
+    "canonical_acesso_ang_occurrences": 2,
+    "legacy_area_restrita_ang_occurrences": 0
+  },
+  "production_touched": false,
+  "rollback": "No production change. Remove the C514 staging-only files/commit to revert.",
+  "scope": "offline private artifacts plus exported WordPress inventories"
+}
