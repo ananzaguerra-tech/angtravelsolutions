@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ANG P0 Access Guard (staging candidate)
  * Description: Fail-closed RBAC and cache guard for ANG restricted WordPress pages. Do not install in production before clone acceptance.
- * Version: 0.5.0
+ * Version: 0.5.1
  * Requires PHP: 8.0
  */
 
@@ -101,7 +101,7 @@ function ang_p0_access_rest_search(array $args, $request): array
 {
     return ang_p0_access_query_args($args);
 }
-add_filter('rest_post_search_query', 'ang_p0_access_rest_search', 10, 2);
+add_filter('rest_post_search_query', 'ang_p0_access_rest_search', 10, 2);\nadd_filter('rest_page_search_query', 'ang_p0_access_rest_search', 10, 2);
 
 /** Front search and feeds must not disclose restricted titles, excerpts or links. */
 function ang_p0_access_front_query($query): void
