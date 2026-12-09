@@ -37,6 +37,7 @@ add('home_100_public', !actualMap.has(100));
 add('login_153423_public', !actualMap.has(153423));
 add('no_activation_or_role_mutation', !/register_activation_hook|add_role\s*\(|remove_role\s*\(|add_cap\s*\(|remove_cap\s*\(/.test(php));
 add('no_external_io', !/wp_remote_(?:get|post|request)|mail\s*\(|curl_|file_put_contents\s*\(/.test(php));
+add('no_literal_newline_escape_before_hook', !php.includes('\\nadd_filter'));
 add('unauthorized_direct_rest_404', /WP_Error\('ang_p0_restricted'[\s\S]*?'status'\s*=>\s*404/.test(php));
 add('anonymous_front_redirects_login', /wp_safe_redirect\(wp_login_url\(get_permalink\(\$post_id\)\),\s*302\)/.test(php));
 add('authenticated_without_cap_403', /wp_die\('Acesso restrito\.'[\s\S]*?'response'\s*=>\s*403/.test(php));
