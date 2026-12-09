@@ -1,0 +1,142 @@
+{
+  "suite": "ANG_C514_P0_GUARD_051_STATIC_CONTRACT",
+  "result": "PASS",
+  "checked_at": "2026-12-09T16:00:56.098Z",
+  "sha256": "cba724c31afe4e97e5790cc726f77d8a7bf90284b15e1ab5e95dfda7acc0c119",
+  "scope": "Static source contract only; does not prove WordPress RBAC/cache/Quote E2E.",
+  "checks_total": 24,
+  "checks_passed": 24,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "contains:Version: 0.5.1",
+      "pass": true
+    },
+    {
+      "check": "contains:rest_pre_dispatch",
+      "pass": true
+    },
+    {
+      "check": "contains:rest_page_query",
+      "pass": true
+    },
+    {
+      "check": "contains:rest_post_search_query",
+      "pass": true
+    },
+    {
+      "check": "contains:rest_page_search_query",
+      "pass": true
+    },
+    {
+      "check": "contains:pre_get_posts",
+      "pass": true
+    },
+    {
+      "check": "contains:oembed_request_post_id",
+      "pass": true
+    },
+    {
+      "check": "contains:template_redirect",
+      "pass": true
+    },
+    {
+      "check": "contains:rest_pre_serve_request",
+      "pass": true
+    },
+    {
+      "check": "contains:wp_sitemaps_posts_query_args",
+      "pass": true
+    },
+    {
+      "check": "contains:wpseo_sitemap_entry",
+      "pass": true
+    },
+    {
+      "check": "contains:private, no-store, max-age=0, must-revalidate",
+      "pass": true
+    },
+    {
+      "check": "contains:Vary: Cookie, Authorization",
+      "pass": true
+    },
+    {
+      "check": "capability_map_exact",
+      "pass": true,
+      "actual": [
+        [
+          2109,
+          "ang_view_restricted_content"
+        ],
+        [
+          51696,
+          "create_ang_quotes"
+        ],
+        [
+          57676,
+          "edit_ang_quotes"
+        ],
+        [
+          73547,
+          "ang_view_academy"
+        ],
+        [
+          78000,
+          "ang_view_curadoria"
+        ],
+        [
+          81898,
+          "ang_view_restricted_content"
+        ],
+        [
+          48337,
+          "ang_view_academy"
+        ]
+      ]
+    },
+    {
+      "check": "home_100_public",
+      "pass": true
+    },
+    {
+      "check": "login_153423_public",
+      "pass": true
+    },
+    {
+      "check": "no_activation_or_role_mutation",
+      "pass": true
+    },
+    {
+      "check": "no_external_io",
+      "pass": true
+    },
+    {
+      "check": "unauthorized_direct_rest_404",
+      "pass": true
+    },
+    {
+      "check": "anonymous_front_redirects_login",
+      "pass": true
+    },
+    {
+      "check": "authenticated_without_cap_403",
+      "pass": true
+    },
+    {
+      "check": "balanced:{}",
+      "pass": true,
+      "actual": 0
+    },
+    {
+      "check": "balanced:()",
+      "pass": true,
+      "actual": 0
+    },
+    {
+      "check": "balanced:[]",
+      "pass": true,
+      "actual": 0
+    }
+  ],
+  "failures": []
+}
