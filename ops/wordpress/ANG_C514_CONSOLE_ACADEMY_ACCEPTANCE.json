@@ -1,0 +1,90 @@
+{
+  "cycle": "C514",
+  "checked_at": "2026-12-09T13:05:47-03:00",
+  "decision": "NOT_READY",
+  "runtime_gate": "NO_QUALIFIED_STAGING_RUNTIME",
+  "production_mutation": false,
+  "home_100_mutation": false,
+  "guard": {
+    "version": "0.5.1",
+    "branch": "staging",
+    "deployment_state": "SOURCE_ONLY_NOT_DEPLOYED",
+    "source_sha256_lf": "07e96dd48831dd30ec036437fe775f27af2e35bfb598023a452d29546a56f632",
+    "php_lint": "PASS_ON_REMOTE_PHP_8_2_29_TEMP_COPY",
+    "static_contract": {
+      "result": "PASS",
+      "checks": 25,
+      "scope": "source contract only; does not prove WordPress RBAC, cache isolation, Secure Forms or Quote E2E"
+    },
+    "commits": [
+      "ec26b2a524a03100d28b67a8bc7c80140f8d1633",
+      "399d70b162e0baae6767243adcb472abeaa528b6",
+      "79b3fee7402526536dc25bb423e0a498d1bc5cac",
+      "f3bb35c4ef3552d7d144db33ac7fa37f8b9c7651",
+      "618a724838adf4ef5fbe38925b5fa4e8d2f046ff"
+    ]
+  },
+  "acceptance": [
+    {
+      "gate": "login_redirect",
+      "path": "/acesso-ang/ -> /area-restrita/",
+      "state": "READY_QA_HISTORICAL_ONLY",
+      "required_evidence": "fresh anonymous redirect chain plus authenticated landing in qualified staging"
+    },
+    {
+      "gate": "area_restrita_rbac",
+      "ids": [2109, 81898],
+      "state": "NOT_READY",
+      "required_evidence": "visitor, synthetic agency and synthetic admin; cold/warm cache; REST, search, embed and sitemap"
+    },
+    {
+      "gate": "academy_rbac_and_rest",
+      "ids": [73547, 48337],
+      "state": "NOT_READY",
+      "required_evidence": "role protection including REST/cache; 48337 remains draft; no client release"
+    },
+    {
+      "gate": "console_quote_e2e",
+      "ids": [51696, 57676],
+      "state": "NOT_READY",
+      "required_evidence": "input -> calculation/quote -> review -> protected link -> PDF -> persistence/read-back -> expiry/revocation -> tenant isolation"
+    },
+    {
+      "gate": "secure_forms",
+      "state": "NOT_READY",
+      "required_evidence": "authorized synthetic success and error paths, LGPD consent, nonce, honeypot/antispam, delivery/CRM receipt and mobile"
+    },
+    {
+      "gate": "restricted_modules",
+      "modules": [
+        "Biblioteca",
+        "Hotelaria",
+        "Curadoria",
+        "Relatorios",
+        "Financeiro",
+        "Perfil",
+        "Condicoes",
+        "Intranet",
+        "Zendesk",
+        "Promocoes",
+        "Academy",
+        "Wooba",
+        "Console"
+      ],
+      "state": "STRUCTURAL_INVENTORY_ONLY",
+      "required_evidence": "per-role route matrix and data isolation in qualified staging"
+    },
+    {
+      "gate": "ang_connect",
+      "state": "HEALTHY_LOCAL_ONLY",
+      "evidence": "127.0.0.1:8088 /api/status HTTP 200, service 1.0.1"
+    },
+    {
+      "gate": "robot_bridge",
+      "state": "FAIL_CLOSED_NOT_HOMOLOGATED",
+      "evidence": "local configuration has no proven token; no secret read or logged",
+      "required_evidence": "token restored through authorized device channel, then status test records only HTTP/state/ID"
+    }
+  ],
+  "rollback": "No production rollback is needed. Revert C514 staging commits in reverse order, or remove the source-only candidate and static artifacts from staging."
+}
