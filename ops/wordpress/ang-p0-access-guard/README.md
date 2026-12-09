@@ -1,10 +1,10 @@
-# ANG P0 Access Guard 0.5.0 — staging only
+# ANG P0 Access Guard 0.5.1 — staging only
 
 This candidate is inert until it is installed and activated in a **current isolated WordPress clone**. It must not be installed directly in production.
 
 ## Why this patch exists
 
-The public front-end redirects protected routes to login, but anonymous core REST still returns the rendered bodies of pages 2109, 73547 and 51696. The WordPress REST field `content.protected` only reports the core post-password mechanism; it is not an RBAC signal. Setting a shared post password would not provide agent/admin/tenant authorization. This patch instead makes unauthorized REST responses absent (`404`) and adds explicit capability decisions and non-storable cache headers.
+The public front-end redirects protected routes to login, but anonymous core REST still returns the rendered bodies of pages 2109, 73547 and 51696. Version 0.5.1 also covers the WordPress page-search subtype through `rest_page_search_query`, preventing restricted page titles/links from leaking through `/wp/v2/search?type=post&subtype=page`. The WordPress REST field `content.protected` only reports the core post-password mechanism; it is not an RBAC signal. Setting a shared post password would not provide agent/admin/tenant authorization. This patch instead makes unauthorized REST responses absent (`404`) and adds explicit capability decisions and non-storable cache headers.
 
 Known generators:
 
