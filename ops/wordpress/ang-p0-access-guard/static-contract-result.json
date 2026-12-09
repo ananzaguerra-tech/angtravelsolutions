@@ -1,11 +1,11 @@
 {
   "suite": "ANG_C514_P0_GUARD_051_STATIC_CONTRACT",
   "result": "PASS",
-  "checked_at": "2026-12-09T16:00:56.098Z",
-  "sha256": "cba724c31afe4e97e5790cc726f77d8a7bf90284b15e1ab5e95dfda7acc0c119",
+  "checked_at": "2026-12-09T16:03:54.701Z",
+  "sha256": "07e96dd48831dd30ec036437fe775f27af2e35bfb598023a452d29546a56f632",
   "scope": "Static source contract only; does not prove WordPress RBAC/cache/Quote E2E.",
-  "checks_total": 24,
-  "checks_passed": 24,
+  "checks_total": 25,
+  "checks_passed": 25,
   "checks_failed": 0,
   "checks": [
     {
@@ -108,6 +108,10 @@
     },
     {
       "check": "no_external_io",
+      "pass": true
+    },
+    {
+      "check": "no_literal_newline_escape_before_hook",
       "pass": true
     },
     {
