@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-09T12:11:51-03:00",
+  "decision": "NOT_QUALIFIED",
+  "home_id_100_touched": false,
+  "production_touched": false,
+  "desktop": {
+    "device": "DESKTOP-VF281R7",
+    "local_wordpress": "C:\\Users\\ananzaguerra\\Local Sites\\angservice",
+    "wp_config_last_write": "2025-10-21T13:14:48-03:00",
+    "plugins_last_write": "2026-05-13T11:11:49-03:00",
+    "wordpress_runtime_processes_seen": false,
+    "guard_or_quote_plugin_present_in_snapshot": false,
+    "repo": "C:\\Users\\ananzaguerra\\angtravelsolutions",
+    "repo_head": "c0a9e9b3e069b15122f3b5b6ecef37109993cd67",
+    "repo_origin_staging_cached": "280e9df58d62b93b323ebd2ba27bfca0eefae701",
+    "repo_dirty": true
+  },
+  "github": {
+    "repository": "ananzaguerra-tech/angtravelsolutions",
+    "branch": "staging",
+    "head": "128f93f967be9c22e54b17689ef5f91614808f3b",
+    "runtime_wordpress_present": false
+  },
+  "ang_connect": {
+    "container": "ang-connect-local",
+    "binding": "127.0.0.1:8088",
+    "api_status_http": 200,
+    "version": "1.0.1",
+    "wordpress_url_set": true,
+    "robot_endpoint_set": true,
+    "robot_token_set": false,
+    "production_robot_route_without_token_http": 401
+  },
+  "blocking_fields": [
+    "current production-derived clone",
+    "unique clone database/schema",
+    "isolated cache namespace",
+    "synthetic agent/admin accounts",
+    "backup/snapshot receipt"
+  ]
+}
