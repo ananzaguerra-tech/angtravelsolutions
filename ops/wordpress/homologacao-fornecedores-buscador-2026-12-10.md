@@ -1,5 +1,7 @@
 # Qualificação de fornecedores para o buscador ANG · 10/12/2026
 
+**Última verificação pública:** 09/12/2026, 16:02 BRT. As verificações públicas abaixo não substituem contrato, sandbox ou autorização específica do CNPJ ANG.
+
 O portal precisa exibir voos e serviços com disponibilidade e preço confirmados. A ANG mantém o atendimento e o histórico da venda e do pós-venda. A emissão pode ser feita pelo fornecedor homologado.
 
 | Fornecedor | Evidência pública | Pendência da ANG |
@@ -8,7 +10,7 @@ O portal precisa exibir voos e serviços com disponibilidade e preço confirmado
 | Esferatur | Busca, emissão, reemissão, integração de back office e plantão anunciados. | Documentação, sandbox e direito de integrar o inventário à Home. |
 | WOOBA, Orinter e OTT/TravelLink | Candidatos da operação ANG. O protocolo 95070 orienta concluir a certificação diretamente com a Wooba; somente quando a ANG constar como desenvolvedora a OTT poderá gerar a credencial de integração. | Confirmar vínculo do CNPJ, sandbox, uso em portal próprio sem white label, custo total zero e pós-venda. Acesso EasyTKT não equivale a credencial/API. |
 | Expedia TAAP / Rapid | Prioridade terrestre em razão do relacionamento existente. | Verificar elegibilidade e contrato específico da API. Uma conta TAAP não comprova acesso à Rapid. |
-| Duffel | Managed Content e gestão de pedidos anunciados. Tabela pública cobra US$ 3 por pedido e 1% no Managed Content, além de possíveis adicionais. | Homologar em teste se permitido. Produção fora do critério de custo zero. |
+| Duffel | Managed Content e gestão de pedidos anunciados. Tabela pública cobra US$ 3 por pedido, 1% do valor total no Managed Content, US$ 2 por ancillary pago, US$ 0,005 por busca excedente após razão 1.500:1 e 2% quando há câmbio. A API pública expõe preço total com impostos, condições, alterações iniciadas pela companhia, cancelamento e change offers; nem toda ação disponível é necessariamente executável via API. | Homologar somente em test mode se permitido. Produção segue fora do critério de custo zero. Confirmar acesso live por produto; a documentação de refunds de payment intents informa indisponibilidade para novos clientes e exige confirmação de acesso live. |
 | Mystifly | API de ofertas, emissão e pós-venda, incluindo void, reemissão e reembolso. | Confirmar preço, operação no Brasil, cobertura por companhia e condições de plantão. |
 
 ## Rota interna prioritária · WOOBA → OTT/TravelLink
@@ -51,6 +53,12 @@ O portal precisa exibir voos e serviços com disponibilidade e preço confirmado
 
 Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstrar oferta, reprecificação, regras, reserva de teste, recuperação de localizador e atendimento de uma alteração involuntária ou cancelamento no sandbox. Validar terrestre separadamente. Confirmar os custos antes de ativar produção. Registrar operador, histórico, prazos e conciliação na ANG. Se a API não estiver autorizada, manter a cotação assistida disponível apenas após homologação própria. A manutenção da Home segue o critério geral de liberação.
 
+## Verificação pública incremental · 09/12/2026
+
+- **Duffel:** a página oficial continua confirmando cobrança não zero e limite de 1.500 buscas por pedido; portanto não atende ao requisito de produção com custo adicional zero. A documentação oficial de Orders confirma `total_amount` incluindo impostos, `available_actions`, alterações iniciadas pela companhia e janela de void quando aplicável. Cancellation/Change oferecem prévia de valor antes da confirmação, mas o reembolso ao passageiro continua responsabilidade do seller quando o valor retorna ao saldo/meio da organização. A API de refunds de payment intents declara que não aceita novos clientes para esse produto e que test mode não comprova live mode.
+- **Mystifly:** a página oficial SSP continua descrevendo conteúdo GDS/NDC/LCC/direct-connect, oferta/pedido e workflows de void, change, exchange, reissue e refund. Preço, acesso Brasil, sandbox, companhias e suporte da ANG permanecem não publicados/contratados; estado não mudou.
+- **Decisão:** nenhuma capacidade pública foi promovida a direito contratual, sandbox ou produção. `HOME_BUSCA_AO_VIVO` permanece `HOLD` e a cotação assistida continua separada de busca live.
+
 ## Fontes
 
 - https://www.rexturadvance.com.br/plataformas-parceiras/
@@ -59,8 +67,13 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 - https://www.wooba.tur.br/developer#developer-travellink
 - https://www.wooba.com.br/developer
 - https://duffel.com/pricing
+- https://duffel.com/docs/api/orders
+- https://duffel.com/docs/api/order-cancellations
+- https://duffel.com/docs/api/order-changes
+- https://duffel.com/docs/api/refunds
 - https://duffel.com/flights/order-management
 - https://mystifly.com/
+- https://mystifly.com/ssp-paas/
 
 ## Evidências internas da ANG · 07/12/2026
 
@@ -78,6 +91,15 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 - `EASYTKT`: `PORTAL_NAO_EQUIVALE_API`.
 - `REXTUR_FINANCEIRA`: `NAO_COBRE_CONCILIACAO_AEREA_MULTICANAL`.
 - `HOME_BUSCA_AO_VIVO`: `HOLD`; cotação assistida permanece claramente identificada.
+
+## Robot Bridge local · verificação C487 em 07/12/2026
+
+- O contêiner `ang-connect-local` permaneceu `Up 45 hours`, restrito a `127.0.0.1:8088`; `/api/status` respondeu HTTP `200` e informou ANG Connect Local `1.0.1`.
+- O código recuperado usa a rota WordPress `/wp-json/ang-connect-robot/v1/status` e o cabeçalho `X-ANG-ROBOT-TOKEN`. A chamada anônima ao WordPress respondeu HTTP `401`, o comportamento fail-closed esperado.
+- A configuração sanitizada foi inspecionada somente por presença: URL WordPress e endpoint existem, mas `robot_token` está ausente (`token_present=false`, comprimento `0`). Nenhum valor de URL, endpoint privado ou segredo foi impresso.
+- A rota de interface local correta é `/config`; `/api/config` não existe e respondeu `404`. Não foi aberto o corpo de `/config`, para evitar exposição acidental de campos sensíveis.
+- Estado: `HOLD_TOKEN_NOT_CONFIGURED`. A integração ANG Connect → Robot Bridge não é PASS até provisionar a credencial já autorizada por canal seguro e concluir o teste autenticado, registrando apenas resposta sanitizada.
+- Evidência local: matriz `ops/wordpress/homologacao-fornecedores-buscador-matriz-2026-12-10.json`, SHA-256 `9a84ff7c556a1b9d9dc7b1beb5ff7b364a2321abad7aaacfe0ad62619426b8a1`, `checked_at=2026-12-07T12:01:29-03:00`.
 
 ## Rollback
 
