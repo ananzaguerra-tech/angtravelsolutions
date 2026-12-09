@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "Matriz fail-closed de certificação do buscador ANG",
-  "checked_at": "2026-12-07T11:01:02-03:00",
+  "checked_at": "2026-12-09T16:02:00-03:00",
   "environment": "staging",
   "production_authorized": false,
   "cost_commitment_authorized": false,
@@ -11,6 +11,24 @@
     "mode": "assisted_quote_only",
     "must_not_claim_live_search": true,
     "home_maintenance_required": true
+  },
+  "local_robot_bridge": {
+    "device": "DESKTOP-VF281R7",
+    "service": "ANG Connect Local",
+    "version": "1.0.1",
+    "binding": "127.0.0.1:8088",
+    "container_state": "UP",
+    "status_http": 200,
+    "wordpress_route": "/wp-json/ang-connect-robot/v1/status",
+    "wordpress_anonymous_http": 401,
+    "client_header": "X-ANG-ROBOT-TOKEN",
+    "wordpress_url_present": true,
+    "endpoint_present": true,
+    "token_present": false,
+    "state": "HOLD_TOKEN_NOT_CONFIGURED",
+    "evidence_checked_at": "2026-12-07T12:01:29-03:00",
+    "detail": "O código local e a configuração sanitizada comprovam URL e endpoint presentes, porém nenhum token configurado. O 401 anônimo confirma a proteção da rota, não autenticação nem integração ponta a ponta. Nenhum segredo foi lido ou registrado.",
+    "next_evidence": "Provisionar por canal seguro a credencial já autorizada, testar status autenticado e registrar apenas o resultado sanitizado; não expor o token em relatório."
   },
   "required_evidence": [
     "contract_scope_for_ang_cnpj",
@@ -195,15 +213,19 @@
         "currency": "USD",
         "total": null,
         "must_equal_zero": true,
-        "detail": "Tabela pública indica cobrança por pedido e Managed Content."
+        "detail": "Tabela pública verificada em 09/12/2026: US$ 3 por pedido, 1% do valor total no Managed Content, US$ 2 por ancillary pago, US$ 0,005 por busca excedente após 1500:1 e 2% quando há câmbio. Produção não satisfaz custo adicional zero."
       },
       "repricing": {"state": "HOLD"},
       "issuance": {"state": "HOLD"},
-      "post_sale": {"state": "PUBLIC_ONLY"},
+      "post_sale": {"state": "PUBLIC_ONLY", "detail": "Orders, cancellations e changes documentam condições, prévia/confirmacão, alteração iniciada pela companhia e valores; nem toda ação é executável via API. Refunds de payment intents não aceita novos clientes e test mode não comprova live mode."},
       "evidence_refs": [],
       "public_sources": [
         "https://duffel.com/pricing",
-        "https://duffel.com/flights/order-management"
+        "https://duffel.com/flights/order-management",
+        "https://duffel.com/docs/api/orders",
+        "https://duffel.com/docs/api/order-cancellations",
+        "https://duffel.com/docs/api/order-changes",
+        "https://duffel.com/docs/api/refunds"
       ],
       "fail_closed_state": "PRODUCAO_FORA_DO_CRITERIO_CUSTO_ZERO",
       "next_evidence": "Somente sandbox sem compromisso, se permitido; produção exige nova autorização."
@@ -220,7 +242,7 @@
       "issuance": {"state": "HOLD"},
       "post_sale": {"state": "PUBLIC_ONLY", "detail": "Void, reemissão e reembolso anunciados."},
       "evidence_refs": [],
-      "public_sources": ["https://mystifly.com/"],
+      "public_sources": ["https://mystifly.com/", "https://mystifly.com/ssp-paas/"],
       "fail_closed_state": "HOLD_CUSTO_BRASIL_SANDBOX",
       "next_evidence": "Preço, operação Brasil, cobertura, sandbox e escalonamento por escrito."
     }
