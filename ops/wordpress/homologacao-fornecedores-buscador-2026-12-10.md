@@ -1,6 +1,6 @@
 # Qualificação de fornecedores para o buscador ANG · 10/12/2026
 
-**Última verificação pública:** 09/12/2026, 16:02 BRT. As verificações públicas abaixo não substituem contrato, sandbox ou autorização específica do CNPJ ANG.
+**Última verificação pública:** 09/12/2026, 21:04 BRT. As verificações públicas abaixo não substituem contrato, sandbox ou autorização específica do CNPJ ANG.
 
 O portal precisa exibir voos e serviços com disponibilidade e preço confirmados. A ANG mantém o atendimento e o histórico da venda e do pós-venda. A emissão pode ser feita pelo fornecedor homologado.
 
@@ -8,7 +8,7 @@ O portal precisa exibir voos e serviços com disponibilidade e preço confirmado
 |---|---|---|
 | RexturAdvance / Reserva Fácil e Trend | Integração aérea e terrestre anunciada. Reembolso online e plantão anunciados. | Direito de revenda via API, custo e conciliação aérea. A API financeira não cobre automaticamente aéreo vendido via Reserva Fácil, Esfera Fácil ou outros canais integrados. |
 | Esferatur | Busca, emissão, reemissão, integração de back office e plantão anunciados. | Documentação, sandbox e direito de integrar o inventário à Home. |
-| WOOBA, Orinter e OTT/TravelLink | Candidatos da operação ANG. O protocolo 95070 orienta concluir a certificação diretamente com a Wooba; somente quando a ANG constar como desenvolvedora a OTT poderá gerar a credencial de integração. | Confirmar vínculo do CNPJ, sandbox, uso em portal próprio sem white label, custo total zero e pós-venda. Acesso EasyTKT não equivale a credencial/API. |
+| WOOBA, Orinter e OTT/TravelLink | Candidatos da operação ANG. O protocolo 95070 orienta concluir a certificação diretamente com a Wooba; somente quando a ANG constar como desenvolvedora a OTT poderá gerar a credencial de integração. O portal oficial Wooba de 09/12/2026 descreve Travellink API para aéreo, hotel, carro, rodoviário e seguro, com cotação, reserva, emissão e cancelamento, além de sandbox após formalização. | Confirmar vínculo do CNPJ, condições formalizadas, credencial sandbox, uso em portal próprio sem white label, custo total zero, cobertura Brasil, reprecificação e pós-venda. Acesso EasyTKT ou documentação pública não equivale a credencial/API. |
 | Expedia TAAP / Rapid | Prioridade terrestre em razão do relacionamento existente. | Verificar elegibilidade e contrato específico da API. Uma conta TAAP não comprova acesso à Rapid. |
 | Duffel | Managed Content e gestão de pedidos anunciados. Tabela pública cobra US$ 3 por pedido, 1% do valor total no Managed Content, US$ 2 por ancillary pago, US$ 0,005 por busca excedente após razão 1.500:1 e 2% quando há câmbio. A API pública expõe preço total com impostos, condições, alterações iniciadas pela companhia, cancelamento e change offers; nem toda ação disponível é necessariamente executável via API. | Homologar somente em test mode se permitido. Produção segue fora do critério de custo zero. Confirmar acesso live por produto; a documentação de refunds de payment intents informa indisponibilidade para novos clientes e exige confirmação de acesso live. |
 | Mystifly | API de ofertas, emissão e pós-venda, incluindo void, reemissão e reembolso. | Confirmar preço, operação no Brasil, cobertura por companhia e condições de plantão. |
@@ -59,13 +59,24 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 - **Mystifly:** a página oficial SSP continua descrevendo conteúdo GDS/NDC/LCC/direct-connect, oferta/pedido e workflows de void, change, exchange, reissue e refund. Preço, acesso Brasil, sandbox, companhias e suporte da ANG permanecem não publicados/contratados; estado não mudou.
 - **Decisão:** nenhuma capacidade pública foi promovida a direito contratual, sandbox ou produção. `HOME_BUSCA_AO_VIVO` permanece `HOLD` e a cotação assistida continua separada de busca live.
 
+## Verificação pública incremental · 09/12/2026, 21:04 BRT
+
+- **Wooba/Travellink:** o endereço canônico vigente é `https://wooba.travel/desenvolvedores/`. A página oficial informa que a Travellink API cobre aéreo, hotel, carro, rodoviário e seguro, com cotação, reserva, emissão e cancelamento. O fluxo oficial é: formulário/projeto → reunião de integração → condições formalizadas → credencial sandbox → certificação/homologação → produção. A página avisa que exemplos de endpoint/campos são ilustrativos; portanto não constituem credencial ou contrato. Guias, Postman, status e changelog ainda aparecem como “Em breve”. Estado ANG continua `HOLD_CERTIFICACAO_CREDENCIAL`.
+- **RexturAdvance:** a página oficial continua dizendo que a API Financeira cobre Natrend/Visual Natrend; vendas por Reserva Fácil, Esfera Fácil ou outros canais integrados retornam apenas Hotel, Casas e Carros. Integração de vendas e acesso devem ser tratados com o executivo. Isso mantém a conciliação aérea multicanal em HOLD.
+- **Expedia Rapid:** a documentação oficial exige candidatura/aprovação como parceiro, credencial em modo de desenvolvimento restrito e revisão do site antes de produção. O endpoint de teste não cria reserva real nem cobrança, mas conta TAAP por si só não prova acesso Rapid. Estado ANG continua `HOLD_PARTNER_API_APPROVAL`.
+- **Orinter:** a fonte pública confirma operação exclusiva B2B para agências credenciadas, mas não publica direito de API, sandbox, custo de integração ou escopo de pós-venda para o CNPJ ANG. Acesso comercial/portal não é homologação de API.
+- **Robot/ANG Connect (20:59 BRT):** Docker Engine `29.10.1`; contêiner `ang-connect-local` Up 13h, `unless-stopped`, bind exclusivo `127.0.0.1:8088`; raiz e `/api/status` HTTP 200, versão `1.0.1`. Namespace Robot HTTP 200 e `/status` anônimo HTTP 401. Verificação sanitizada de `config.json` e backup confirmou marcador de URL e ausência de valor de token; nenhum segredo foi exibido. Home HTTP 503 e rotas `/nova-cotacao/`, `/console-cotacao-ang/` e `/area-restrita/` redirecionam anônimos ao login. `HOLD_TOKEN_NOT_CONFIGURED` preservado.
+- **Cotação assistida:** permanece contingência editorial/operacional, explicitamente distinta de busca ao vivo. Não habilitar disponibilidade live, emissão ou venda automatizada até direito contratual, sandbox, reprecificação, pós-venda e custo total zero serem comprovados.
+
 ## Fontes
 
 - https://www.rexturadvance.com.br/plataformas-parceiras/
 - https://www.rexturadvance.com.br/
 - https://www.esferatur.com.br/
-- https://www.wooba.tur.br/developer#developer-travellink
-- https://www.wooba.com.br/developer
+- https://wooba.travel/desenvolvedores/
+- https://wooba-sandbox.travellink.com.br/
+- https://developers.expediagroup.com/rapid/setup?locale=pt_BR
+- https://marketing.orinter.com.br/quem-somos
 - https://duffel.com/pricing
 - https://duffel.com/docs/api/orders
 - https://duffel.com/docs/api/order-cancellations
