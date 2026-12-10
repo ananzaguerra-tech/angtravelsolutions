@@ -2,24 +2,28 @@
 <section class="ang-consulta" aria-labelledby="ang-consulta-titulo">
 <style>
 .ang-consulta{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#111629;color:#f7f1e7;border:1px solid #b88936;border-radius:1rem}
-.ang-consulta *{box-sizing:border-box}.ang-consulta form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}.ang-consulta label{display:grid;gap:.35rem;min-width:0}.ang-consulta :is(input,select,button){width:100%;min-height:44px;padding:.55rem;font:inherit;border-radius:.4rem}.ang-consulta :is(input,select){background:#fff;color:#151515;border:1px solid #7c8290}.ang-consulta button{background:#e0b85f;color:#17110b;border:0;font-weight:700;cursor:pointer}.ang-consulta :focus-visible{outline:3px solid #e0b85f;outline-offset:3px}.ang-consulta a{color:#f5ca75}.ang-consulta [data-wide]{grid-column:1/-1}
+.ang-consulta *{box-sizing:border-box}.ang-consulta form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}.ang-consulta label{display:grid;gap:.35rem;min-width:0}.ang-consulta :is(input,select,textarea,button){width:100%;min-height:44px;padding:.55rem;font:inherit;border-radius:.4rem}.ang-consulta :is(input,select,textarea){background:#fff;color:#151515;border:1px solid #7c8290}.ang-consulta textarea{min-height:7rem;resize:vertical}.ang-consulta button{background:#e0b85f;color:#17110b;border:0;font-weight:700;cursor:pointer}.ang-consulta button:disabled{cursor:not-allowed;opacity:.6}.ang-consulta :focus-visible{outline:3px solid #e0b85f;outline-offset:3px}.ang-consulta a{color:#f5ca75}.ang-consulta [data-wide]{grid-column:1/-1}.ang-consulta .ang-check{display:flex;align-items:flex-start;gap:.65rem}.ang-consulta .ang-check input{width:1.15rem;min-height:1.15rem;margin-top:.2rem;flex:0 0 auto}.ang-consulta .ang-notice{padding:.75rem;border-left:4px solid #e0b85f;background:#1a2137}
 </style>
-<h2 id="ang-consulta-titulo">Consulte voos e serviços com a ANG</h2>
-<p>Envie sua solicitação para nossa equipe confirmar disponibilidade, preço e condições. O envio inicia uma cotação.</p>
+<h2 id="ang-consulta-titulo">Solicite uma cotação assistida à ANG</h2>
+<p class="ang-notice"><strong>Esta etapa não é uma busca ao vivo nem confirma reserva.</strong> A equipe ANG verificará disponibilidade, preço total, regras e condições antes de apresentar a proposta.</p>
 <form id="ang-consulta-form">
 <label>Serviço<select name="service" required><option>Voos</option><option>Hotéis</option><option>Trens</option><option>Traslados</option><option>Locação de veículos</option><option>Experiências</option><option>Seguro viagem</option></select></label>
-<label>Origem ou embarque<input name="origin" maxlength="90" placeholder="Cidade ou aeroporto"></label>
-<label>Destino<input name="destination" maxlength="90" required placeholder="Cidade ou aeroporto"></label>
+<label>Origem ou embarque<input name="origin" maxlength="90" autocomplete="off" placeholder="Cidade ou aeroporto"></label>
+<label>Destino<input name="destination" maxlength="90" autocomplete="off" required placeholder="Cidade ou aeroporto"></label>
 <label>Data de início<input type="date" name="departure" required></label>
 <label>Data de retorno ou fim, se houver<input type="date" name="returnDate"></label>
 <label>Viajantes<input type="number" name="travelers" min="1" max="99" value="1" required></label>
+<label>Moeda da proposta<select name="currency" required><option value="BRL">R$ · BRL</option><option value="USD">US$ · USD</option></select></label>
+<label data-wide>Preferências e serviços necessários<textarea name="details" maxlength="280" placeholder="Ex.: classe de cabine, bagagem, tipo de quarto, traslados ou acessibilidade. Não informe dados de cartão ou documentos."></textarea></label>
+<label class="ang-check" data-wide><input type="checkbox" name="privacyConsent" required><span>Li a <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso destes dados para preparar esta cotação.</span></label>
 <div data-wide><button type="submit" disabled>Preparar pedido no WhatsApp da ANG</button></div>
 </form>
-<p>Para atendimento sobre uma reserva existente ou se o formulário estiver indisponível, <a href="/fale-conosco/">fale com a ANG</a>. Nunca envie dados de cartão por mensagem.</p>
+<p>O WhatsApp será aberto com os dados acima para sua conferência antes do envio. Para atendimento sobre uma reserva existente ou se o formulário estiver indisponível, <a href="/fale-conosco/">fale com a ANG</a>. Nunca envie dados de cartão ou documentos por mensagem.</p>
 <script>
 (() => {
   const form = document.getElementById('ang-consulta-form');
-  const { service, origin, destination, departure, returnDate, travelers } = form.elements;
+  if (!form) return;
+  const { service, origin, destination, departure, returnDate, travelers, currency, details } = form.elements;
   const clock = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -31,20 +35,29 @@
     departure.min = today();
     returnDate.min = departure.value || departure.min;
     origin.required = ['Voos', 'Trens', 'Traslados'].includes(service.value);
+    if (returnDate.value && returnDate.value < returnDate.min) {
+      returnDate.setCustomValidity('A data de retorno ou fim não pode ser anterior à data de início.');
+    } else {
+      returnDate.setCustomValidity('');
+    }
   }
+  form.addEventListener('input', updateLimits);
   form.addEventListener('change', updateLimits);
   form.addEventListener('submit', event => {
     event.preventDefault();
     updateLimits();
     if (!form.reportValidity()) return;
     const lines = [
-      'Olá! Gostaria de uma cotação pela ANG Travel Solutions.',
+      'Olá! Gostaria de solicitar uma cotação assistida à ANG Travel Solutions.',
       'Serviço: ' + service.value,
       origin.value.trim() && 'Origem: ' + origin.value.trim(),
       'Destino: ' + destination.value.trim(),
       'Início: ' + departure.value.split('-').reverse().join('/'),
       returnDate.value && 'Retorno/fim: ' + returnDate.value.split('-').reverse().join('/'),
-      'Viajantes: ' + travelers.value
+      'Viajantes: ' + travelers.value,
+      'Moeda da proposta: ' + currency.value,
+      details.value.trim() && 'Preferências: ' + details.value.trim(),
+      'Ciente: este pedido não confirma preço, disponibilidade ou reserva.'
     ].filter(Boolean);
     location.assign('https://wa.me/551940404293?text=' + encodeURIComponent(lines.join('\n')));
   });
