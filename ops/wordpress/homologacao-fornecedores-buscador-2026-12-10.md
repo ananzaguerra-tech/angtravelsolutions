@@ -115,3 +115,13 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 ## Rollback
 
 Versão imediatamente anterior ao C522 preservada no blob `79ef58dbcb98de7b288c09377fb8243fe7747e1e`. Em caso de regressão documental, restaurar esse blob em `staging`. Nenhum e-mail foi enviado, nenhuma credencial foi criada e nenhum teste de reserva foi executado.
+
+
+## Verificação incremental C523 · 09/12/2026, 22h BRT
+
+- **ANG Connect:** Docker Engine `29.10.1`; `ang-connect-local` em execução, `RestartCount=0`, política `unless-stopped` e bind exclusivo `127.0.0.1:8088`. Raiz e `/api/status` responderam HTTP 200.
+- **Robot Bridge:** namespace respondeu HTTP 200 e `/status` anônimo HTTP 401, preservando fail-closed. A inspeção sanitizada confirmou `wordpress_url` e `robot_endpoint` presentes e `robot_token` ausente; nenhum valor foi exibido.
+- **Home e superfícies restritas:** Home respondeu HTTP 503. `/nova-cotacao/`, `/console-cotacao-ang/` e `/area-restrita/` responderam HTTP 302 para login anônimo.
+- **Contingência staging:** `ops/wordpress/home-cotacao-assistida.html` foi reforçado sem implantação em produção. O formulário agora declara explicitamente que não é busca ao vivo nem confirmação de reserva, inclui consentimento com Política de Privacidade, moeda BRL/USD, preferências sem dados de cartão/documentos, validação de datas e prévia no WhatsApp antes do envio.
+- **Evidência Git:** commit `91c779750ca50b7808b1d41556b6265b7acaa722`; blob `0fe04b59e3a782eed22b0b67b7c1e2c3fddcfd97`. Read-back confirmou os marcadores de cotação assistida, consentimento, ausência de busca ao vivo e BRL/USD.
+- **Estado:** `HOME_BUSCA_AO_VIVO=HOLD`, `ROBOT=HOLD_TOKEN_NOT_CONFIGURED`. A contingência permanece staging-only até teste controlado de recepção, proteção do fluxo e homologação WordPress; nenhuma reserva, emissão, e-mail ou contrato foi criado.
