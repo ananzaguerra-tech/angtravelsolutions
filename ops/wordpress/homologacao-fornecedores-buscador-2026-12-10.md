@@ -125,3 +125,12 @@ Versão imediatamente anterior ao C522 preservada no blob `79ef58dbcb98de7b288c0
 - **Contingência staging:** `ops/wordpress/home-cotacao-assistida.html` foi reforçado sem implantação em produção. O formulário agora declara explicitamente que não é busca ao vivo nem confirmação de reserva, inclui consentimento com Política de Privacidade, moeda BRL/USD, preferências sem dados de cartão/documentos, validação de datas e prévia no WhatsApp antes do envio.
 - **Evidência Git:** commit `91c779750ca50b7808b1d41556b6265b7acaa722`; blob `0fe04b59e3a782eed22b0b67b7c1e2c3fddcfd97`. Read-back confirmou os marcadores de cotação assistida, consentimento, ausência de busca ao vivo e BRL/USD.
 - **Estado:** `HOME_BUSCA_AO_VIVO=HOLD`, `ROBOT=HOLD_TOKEN_NOT_CONFIGURED`. A contingência permanece staging-only até teste controlado de recepção, proteção do fluxo e homologação WordPress; nenhuma reserva, emissão, e-mail ou contrato foi criado.
+
+
+## Verificação incremental C524 · 09/12/2026, 23:07 BRT
+
+- **ANG Connect:** o probe sanitizado confirmou Docker Engine `29.10.1`, contêiner `ang-connect-local` com `running=true`, `RestartCount=0`, política `unless-stopped` e bind local preservado. Raiz e `/api/status` responderam HTTP 200.
+- **Robot Bridge:** namespace WordPress respondeu HTTP 200 e `/status` anônimo HTTP 401. Nenhum token ou valor de configuração foi lido. Não houve teste autenticado; `ROBOT=HOLD_TOKEN_NOT_CONFIGURED` permanece.
+- **Home e superfícies restritas:** Home respondeu HTTP 503; `/nova-cotacao/`, `/console-cotacao-ang/` e `/area-restrita/` responderam HTTP 302 para anônimo. A manutenção e a proteção das superfícies foram preservadas.
+- **Probe reproduzível:** adicionado `ops/integrations/ang-connect-health-check.ps1` na branch `staging`. O script gera somente JSON sanitizado com códigos HTTP, versão Docker e estado do contêiner; fixa `token_read=false` e `authenticated_robot_test_run=false`. SHA-256 local `c5f5401c6ca13bb3ca65bf913962e0a41bcde0e1f01987ba9744c719bc8690ae`; commit `9e4d13b0c9bf999449972e0e5cef3af5434dfdf1`.
+- **Decisão fail-closed:** `HOME_BUSCA_AO_VIVO=HOLD`; cotação assistida permanece distinta de busca live. Nenhum contrato, custo, reserva, emissão, credencial ou mutação de produção foi criado.
