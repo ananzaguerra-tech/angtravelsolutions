@@ -114,4 +114,4 @@ Usar um itinerário doméstico e um internacional em ambiente de teste. Demonstr
 
 ## Rollback
 
-Versão anterior preservada no blob `69cedd3c9666a977fa7704bcc6511d511fa11ebc`. Em caso de regressão documental, restaurar esse blob em `staging`. Nenhum e-mail foi enviado, nenhuma credencial foi criada e nenhum teste de reserva foi executado.
+Versão imediatamente anterior ao C522 preservada no blob `79ef58dbcb98de7b288c09377fb8243fe7747e1e`. Em caso de regressão documental, restaurar esse blob em `staging`. Nenhum e-mail foi enviado, nenhuma credencial foi criada e nenhum teste de reserva foi executado.
